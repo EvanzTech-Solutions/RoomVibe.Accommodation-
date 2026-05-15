@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>NestGH — Rooms, Apartments & Student Hostels in Ghana</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<style>
+:root{
+  --navy:#07142A;--navy2:#0D2040;--navy3:#162B50;
+  --gold:#C9993B;--gold2:#E8BF6A;--gold3:#F5E6C8;
+  --cream:#FDFAF5;--coral:#E05A2B;--emerald:#1A6B3C;
+  --white:#fff;--text:#1C1C1E;--muted:#6B7280;--border:#E5E0D8;
+  --sh:0 4px 24px rgba(7,20,42,.10);--sh2:0 12px 48px rgba(7,20,42,.16);
+  --r:12px;--r2:20px;--ease:.28s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;line-height:1.6;padding-top:64px}
+h1,h2,h3,h4{font-family:"Cormorant Garamond",serif;line-height:1.2;font-weight:600}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font-family:inherit;font-size:inherit}
+input,select,textarea{font-family:inherit;font-size:1rem}
+img{max-width:100%;display:block}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+.hidden{display:none!important}
+.page{display:none;min-height:100vh;animation:fadeUp .3s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:960px){.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:8px;font-size:.9rem;font-weight:500;transition:var(--ease);cursor:pointer;border:none;font-family:"DM Sans",sans-serif;white-space:nowrap}
+.bp{background:var(--gold);color:#fff}.bp:hover{background:var(--gold2);transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,153,59,.4)}
+.bn{background:var(--navy);color:#fff}.bn:hover{background:var(--navy3);transform:translateY(-1px)}
+.bo{background:transparent;color:var(--navy);border:2px solid var(--navy)}.bo:hover{background:var(--navy);color:#fff}
+.bg_{background:transparent;color:var(--gold)}.bg_:hover{background:var(--gold3)}
+.be{background:var(--emerald);color:#fff}.be:hover{background:#155E32;transform:translateY(-1px)}
+.br{background:#DC2626;color:#fff}.br:hover{background:#B91C1C}
+.bsm{padding:7px 14px;font-size:.81rem}.blg{padding:15px 32px;font-size:1rem}
+.bbl{width:100%}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+.fg_{margin-bottom:18px}
+.fl{display:block;font-size:.84rem;font-weight:500;color:var(--navy);margin-bottom:6px}
+.fi{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:8px;background:#fff;color:var(--text);transition:var(--ease);outline:none}
+.fi:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,153,59,.12)}
+.fhint{font-size:.76rem;color:var(--muted);margin-top:4px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:520px){.frow{grid-template-columns:1fr}}
+select.fi{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9993B' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+textarea.fi{resize:vertical;min-height:90px}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.cb{padding:22px}
+.badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:100px;font-size:.73rem;font-weight:600;gap:4px;white-space:nowrap}
+.bgold{background:var(--gold3);color:var(--gold)}.bgreen{background:#D1FAE5;color:var(--emerald)}.bred{background:#FEE2E2;color:#DC2626}.bblue{background:#DBEAFE;color:#1D4ED8}.bgray{background:#F3F4F6;color:#6B7280}.bpurple{background:#EDE9FE;color:#7C3AED}
+#toasts{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{padding:13px 18px;border-radius:10px;background:var(--navy);color:#fff;font-size:.87rem;min-width:250px;max-width:360px;box-shadow:var(--sh2);display:flex;align-items:center;gap:9px;animation:tIn .3s ease}
+.toast.ok{background:var(--emerald)}.toast.err{background:#DC2626}.toast.warn{background:#D97706}
+@keyframes tIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.mo{position:fixed;inset:0;background:rgba(7,20,42,.76);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(5px)}
+.mo.on{display:flex}
+.modal{background:var(--cream);border-radius:var(--r2);width:100%;max-width:580px;max-height:92vh;overflow-y:auto;animation:fadeUp .22s ease;box-shadow:var(--sh2)}
+.mh{padding:20px 24px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--cream);z-index:1}
+.mt_{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--navy)}
+.mb_{padding:20px 24px}.mf{padding:12px 24px 20px;display:flex;gap:10px;justify-content:flex-end;border-top:1px solid var(--border)}
+.mcl{width:30px;height:30px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--ease);font-size:1rem;border:none}
+.mcl:hover{background:var(--gold);color:#fff}
+.nav{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(7,20,42,.96);backdrop-filter:blur(14px);height:64px;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid rgba(201,153,59,.2)}
+.nav-in{max-width:1200px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:"Cormorant Garamond",serif;font-size:1.6rem;color:#fff;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;flex-shrink:0}
+.logo em{color:var(--gold);font-style:normal}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nl{color:rgba(255,255,255,.78);font-size:.86rem;padding:7px 12px;border-radius:6px;transition:var(--ease);cursor:pointer}
+.nl:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav-av{width:34px;height:34px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.82rem;cursor:pointer;flex-shrink:0}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hbg span{width:22px;height:2px;background:#fff;border-radius:2px}
+@media(max-width:780px){
+  .hbg{display:flex}
+  .nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--navy);flex-direction:column;align-items:stretch;padding:12px;border-bottom:1px solid rgba(201,153,59,.2);gap:3px}
+  .nav-links.open{display:flex}
+}
+.dash{display:flex;min-height:calc(100vh - 64px)}
+.sidebar{width:234px;background:var(--navy);color:#fff;padding:18px 0;position:fixed;top:64px;left:0;bottom:0;overflow-y:auto;transition:var(--ease);z-index:800;flex-shrink:0}
+.sidebar.slide{transform:translateX(-234px)}.sidebar.open{transform:none}
+.sb-brand{padding:0 18px 16px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:6px}
+.sb-role{font-size:.63rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px}
+.sb-name{font-size:.94rem;color:#fff;font-weight:500}
+.sb-sec{padding:6px 14px;margin-bottom:2px}
+.sb-head{font-size:.63rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.28);padding:0 8px;margin-bottom:6px}
+.sb-lnk{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:7px;color:rgba(255,255,255,.68);font-size:.86rem;cursor:pointer;transition:var(--ease)}
+.sb-lnk:hover{background:rgba(255,255,255,.07);color:#fff}
+.sb-lnk.on{background:rgba(201,153,59,.2);color:var(--gold)}
+.sb-lnk .ic{font-size:1rem;width:20px;text-align:center;flex-shrink:0}
+.sb-tog{position:fixed;top:76px;left:10px;z-index:900;width:26px;height:26px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--sh);border:none;font-size:.8rem;color:#fff;transition:var(--ease)}
+.sb-tog.shifted{left:246px}
+.mc-area{margin-left:234px;padding:28px 22px;flex:1;transition:margin var(--ease);min-width:0}
+.mc-area.full{margin-left:0}
+@media(max-width:900px){.sidebar{transform:translateX(-234px)}.mc-area{margin-left:0}.sb-tog{left:10px}.sb-tog.shifted{left:246px}}
+.stat{background:#fff;border-radius:var(--r);padding:18px 22px;border-left:4px solid var(--gold);box-shadow:var(--sh)}
+.sv{font-family:"Cormorant Garamond",serif;font-size:2.1rem;font-weight:700;color:var(--navy);line-height:1}
+.sl{font-size:.79rem;color:var(--muted);margin-top:5px}
+.sc{font-size:.74rem;margin-top:6px;display:flex;align-items:center;gap:4px}
+.sc.up{color:var(--emerald)}.sc.dn{color:#DC2626}
+.pcard{background:#fff;border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh);transition:var(--ease);cursor:pointer;display:flex;flex-direction:column}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.pcard-img{height:190px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;background:linear-gradient(135deg,var(--navy3),var(--navy));flex-shrink:0;overflow:hidden}
+.pcard-img img{width:100%;height:100%;object-fit:cover}
+.pcard-info{padding:14px;flex:1;display:flex;flex-direction:column}
+.pcard-price{font-family:"Cormorant Garamond",serif;font-size:1.4rem;color:var(--navy);font-weight:700}
+.pcard-price small{font-size:.75rem;color:var(--muted);font-family:"DM Sans",sans-serif;font-weight:400}
+.pcard-title{font-size:.91rem;font-weight:500;color:var(--text);margin:3px 0}
+.pcard-loc{font-size:.78rem;color:var(--muted)}
+.pcard-meta{display:flex;gap:10px;margin-top:auto;padding-top:9px;border-top:1px solid var(--border)}
+.pcard-mi{font-size:.76rem;color:var(--muted)}
+.hcard{background:#fff;border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh);transition:var(--ease);cursor:pointer}
+.hcard:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.hcard-img{height:170px;display:flex;align-items:center;justify-content:center;font-size:3.2rem;position:relative;flex-shrink:0}
+.hcard-info{padding:13px}
+.hcard-price{font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:var(--navy);font-weight:700}
+.hcard-price small{font-size:.73rem;color:var(--muted);font-family:"DM Sans",sans-serif;font-weight:400}
+.hcard-name{font-size:.88rem;font-weight:600;color:var(--text);margin:3px 0}
+.hcard-dist{font-size:.75rem;color:var(--muted)}
+.ucard{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);transition:var(--ease);cursor:pointer;border-top:4px solid var(--gold)}
+.ucard:hover{transform:translateY(-5px);box-shadow:var(--sh2)}
+.ucard-banner{height:68px;display:flex;align-items:center;justify-content:center;font-size:2rem}
+.ucard-body{padding:12px 14px}
+.ucard-abbr{font-family:"Cormorant Garamond",serif;font-size:1.05rem;font-weight:700;margin-bottom:2px}
+.ucard-name{font-size:.82rem;font-weight:500;color:var(--navy);line-height:1.35;margin-bottom:3px}
+.ucard-loc{font-size:.74rem;color:var(--muted)}
+.ucard-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
+.upzone{border:2px dashed var(--border);border-radius:var(--r);padding:26px;text-align:center;cursor:pointer;transition:var(--ease);background:#fff}
+.upzone:hover,.upzone.drag{border-color:var(--gold);background:var(--gold3)}
+.upzone input{display:none}
+.prev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:10px}
+.prev-item{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--border)}
+.prev-item img{width:100%;height:100%;object-fit:cover}
+.prev-rm{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:rgba(220,38,38,.9);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.62rem;cursor:pointer;border:none}
+.ghc-steps{display:flex;gap:6px;justify-content:center;margin-bottom:24px}
+.ghc-step{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;position:relative}
+.ghc-step::after{content:"";position:absolute;top:13px;left:60%;right:0;height:2px;background:var(--border)}
+.ghc-step:last-child::after{display:none}
+.ghc-step.done::after,.ghc-step.act::after{background:var(--gold)}
+.ghc-num{width:26px;height:26px;border-radius:50%;background:var(--border);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:.77rem;font-weight:600;position:relative;z-index:1;transition:var(--ease)}
+.ghc-step.act .ghc-num{background:var(--gold);color:#fff}
+.ghc-step.done .ghc-num{background:var(--emerald);color:#fff}
+.ghc-lbl{font-size:.65rem;color:var(--muted);text-align:center;white-space:nowrap}
+.ghc-step.act .ghc-lbl{color:var(--gold);font-weight:500}
+.ghc-step.done .ghc-lbl{color:var(--emerald)}
+.iub{border:2px dashed rgba(201,153,59,.4);border-radius:10px;padding:18px;text-align:center;cursor:pointer;transition:var(--ease);background:rgba(201,153,59,.03)}
+.iub:hover{border-color:var(--gold);background:var(--gold3)}.iub.ok{border-color:var(--emerald);background:#F0FDF4}.iub input{display:none}
+.face-ring{width:130px;height:130px;border-radius:50%;border:3px solid var(--gold);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;background:var(--navy2);position:relative;overflow:hidden}
+.face-spin{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;animation:spin 2s linear infinite}
+@keyframes spin{0%{border-top-color:var(--gold);transform:rotate(0)}100%{border-top-color:var(--gold);transform:rotate(360deg)}}
+.pbar{height:7px;background:var(--border);border-radius:4px;overflow:hidden;margin-top:8px}.pfill{height:100%;background:var(--gold);border-radius:4px;width:0%;transition:width .4s}
+.tabs{display:flex;border-bottom:2px solid var(--border);margin-bottom:20px;gap:2px;overflow-x:auto}
+.tb{padding:9px 15px;font-size:.84rem;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:var(--ease);background:none;border-top:none;border-left:none;border-right:none}
+.tb:hover{color:var(--navy)}.tb.on{color:var(--gold);border-bottom-color:var(--gold);font-weight:500}
+.tp{display:none}.tp.on{display:block;animation:fadeUp .2s ease}
+.am-grid{display:flex;flex-wrap:wrap;gap:7px}
+.am-chip{padding:5px 12px;border:1.5px solid var(--border);border-radius:100px;font-size:.77rem;cursor:pointer;transition:var(--ease)}
+.am-chip.on{background:var(--gold3);border-color:var(--gold);color:var(--gold)}
+.auth-pg{min-height:100vh;background:var(--cream);display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-box{background:#fff;border-radius:var(--r2);width:100%;max-width:466px;padding:36px 32px;box-shadow:var(--sh2)}
+@media(max-width:500px){.auth-box{padding:24px 18px}}
+.auth-logo{text-align:center;margin-bottom:22px}
+.auth-logo h2{font-family:"Cormorant Garamond",serif;font-size:1.8rem;color:var(--navy)}
+.auth-logo p{font-size:.83rem;color:var(--muted);margin-top:3px}
+.auth-sep{display:flex;align-items:center;gap:10px;margin:14px 0}
+.auth-sep::before,.auth-sep::after{content:"";flex:1;height:1px;background:var(--border)}
+.auth-sep span{font-size:.73rem;color:var(--muted)}
+.auth-sw{text-align:center;margin-top:14px;font-size:.82rem;color:var(--muted)}
+.auth-sw a{color:var(--gold);font-weight:500;cursor:pointer}
+.ph{background:var(--navy);color:#fff;padding:36px 20px 26px}
+.ph-in{max-width:1200px;margin:0 auto}
+.ph h1{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:4px}
+.ph p{color:rgba(255,255,255,.6);font-size:.87rem}
+.ph-filters{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.ph-fi{max-width:170px;background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.2)!important;color:#fff!important}
+.ph-fi option{color:var(--text);background:#fff}
+.sec{padding:66px 20px}
+.sh_{text-align:center;margin-bottom:42px}
+.sey{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.stl{font-size:clamp(1.6rem,3vw,2.4rem);color:var(--navy)}
+.sst{color:var(--muted);margin-top:6px;max-width:480px;margin-left:auto;margin-right:auto;font-size:.9rem}
+.hero{background:var(--navy);min-height:86vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9993B' fill-opacity='.04'%3E%3Cpath d='M30 0L0 30 30 60 60 30z'/%3E%3C/g%3E%3C/svg%3E")}
+.hero-ct{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:40px 20px;width:100%}
+.hero-ey{display:inline-flex;align-items:center;gap:7px;background:rgba(201,153,59,.14);border:1px solid rgba(201,153,59,.3);color:var(--gold2);padding:7px 15px;border-radius:100px;font-size:.79rem;margin-bottom:18px}
+.hero-h{font-size:clamp(2.2rem,5.5vw,4.2rem);color:#fff;line-height:1.08;margin-bottom:16px}
+.hero-h em{color:var(--gold);font-style:normal}
+.hero-sub{color:rgba(255,255,255,.62);font-size:1rem;max-width:500px;margin-bottom:28px;line-height:1.7}
+.hero-modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.hero-mode{padding:8px 18px;border-radius:100px;font-size:.82rem;cursor:pointer;transition:var(--ease);border:1.5px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);background:transparent}
+.hero-mode:hover,.hero-mode.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.sbar{background:#fff;border-radius:var(--r2);padding:18px;box-shadow:var(--sh2);display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end}
+@media(max-width:680px){.sbar{grid-template-columns:1fr}}
+.hero-stats{display:flex;gap:26px;margin-top:38px;flex-wrap:wrap}
+.hstat-n{font-family:"Cormorant Garamond",serif;font-size:1.9rem;color:var(--gold);font-weight:700}
+.hstat-l{font-size:.72rem;color:rgba(255,255,255,.48)}
+.hero-feats{display:flex;gap:14px;margin-top:16px;flex-wrap:wrap}
+.hero-feat{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.65);font-size:.82rem}
+.hero-feat span{color:var(--gold)}
+.uni-search{max-width:480px;margin:0 auto 28px;position:relative}
+.uni-search input{width:100%;padding:12px 16px 12px 44px;border:1.5px solid var(--border);border-radius:100px;font-size:.9rem;outline:none;transition:var(--ease)}
+.uni-search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,153,59,.1)}
+.uni-search::before{content:"\1F50D";position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:.88rem}
+.uni-filter-bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.uf-btn{padding:7px 16px;border-radius:100px;font-size:.81rem;cursor:pointer;transition:var(--ease);border:1.5px solid var(--border);color:var(--muted);background:#fff}
+.uf-btn:hover,.uf-btn.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.udh{padding:34px 20px 0;position:relative;overflow:hidden}
+.udh-in{max-width:1200px;margin:0 auto}
+.udh-logo{width:62px;height:62px;border-radius:12px;border:2px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:12px;background:rgba(255,255,255,.1)}
+.udh h1{font-size:clamp(1.5rem,3vw,2.1rem);color:#fff;margin-bottom:4px}
+.udh p{color:rgba(255,255,255,.55);font-size:.87rem;margin-bottom:14px}
+.udh-tabs{display:flex;gap:2px;border-bottom:2px solid rgba(255,255,255,.14)}
+.udh-tab{padding:9px 16px;font-size:.84rem;color:rgba(255,255,255,.55);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:var(--ease);background:none;border-top:none;border-left:none;border-right:none;white-space:nowrap}
+.udh-tab.on{color:var(--gold);border-bottom-color:var(--gold)}
+.bk-card{border:1.5px solid var(--border);border-radius:var(--r);padding:14px;background:#fff;margin-bottom:11px;transition:var(--ease)}
+.bk-card:hover{border-color:var(--gold)}
+.bk-bar{height:3px;border-radius:2px;margin-top:9px}
+.bk-bar.pending{background:#FCD34D}.bk-bar.confirmed{background:var(--emerald)}.bk-bar.paid{background:#3B82F6}.bk-bar.cancelled{background:#DC2626}
+.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 220px);min-height:400px;background:#fff;border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh)}
+.chat-hd{background:var(--navy);color:#fff;padding:13px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.chat-av{width:36px;height:36px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.chat-online{font-size:.69rem;color:rgba(255,255,255,.55);display:flex;align-items:center;gap:3px;margin-top:1px}
+.chat-online::before{content:"";width:6px;height:6px;border-radius:50%;background:#4ADE80;display:inline-block}
+.chat-msgs{flex:1;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:10px;background:#F9FAFB}
+.mr{display:flex;gap:8px;align-items:flex-end}.mr.usr{flex-direction:row-reverse}
+.mb3{max-width:73%;padding:10px 14px;border-radius:14px;font-size:.87rem;line-height:1.55}
+.mr.bot .mb3{background:#fff;color:var(--text);border-bottom-left-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.mr.usr .mb3{background:var(--navy);color:#fff;border-bottom-right-radius:3px}
+.mtime{font-size:.63rem;color:var(--muted);margin-top:2px;text-align:right}
+.chat-in{padding:10px 13px;border-top:1px solid var(--border);display:flex;gap:8px;background:#fff;flex-shrink:0}
+.chat-in input{flex:1;padding:9px 14px;border:1.5px solid var(--border);border-radius:22px;outline:none;font-size:.86rem;transition:var(--ease)}
+.chat-in input:focus{border-color:var(--gold)}
+.typing-i{display:flex;gap:4px;padding:10px 13px;background:#fff;border-radius:14px;border-bottom-left-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.06);width:fit-content}
+.td{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:tdot 1.4s infinite}
+.td:nth-child(2){animation-delay:.2s}.td:nth-child(3){animation-delay:.4s}
+@keyframes tdot{0%,60%,100%{transform:none;opacity:.3}30%{transform:translateY(-5px);opacity:1}}
+.pay-sum{background:linear-gradient(135deg,var(--navy),var(--navy3));border-radius:var(--r);padding:18px;color:#fff;margin-bottom:16px}
+.pay-sum h3{font-family:"Cormorant Garamond",serif;font-size:1.3rem;margin-bottom:11px}
+.pay-row{display:flex;justify-content:space-between;margin-bottom:7px;font-size:.85rem}
+.pay-row.tot{font-size:.98rem;font-weight:600;border-top:1px solid rgba(255,255,255,.18);padding-top:9px;margin-top:4px}
+.pay-row .lbl{color:rgba(255,255,255,.65)}.pay-row .val{color:#fff}
+.paystack-btn{background:linear-gradient(135deg,#4F9BFF,#0052CC);color:#fff;border-radius:10px;padding:13px 18px;font-size:.96rem;font-weight:600;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:none;cursor:pointer;transition:var(--ease);font-family:"DM Sans",sans-serif}
+.paystack-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,82,204,.4)}
+.ps-tag{background:rgba(255,255,255,.2);padding:3px 8px;border-radius:4px;font-size:.67rem;letter-spacing:.8px}
+.pay-success{text-align:center;padding:20px}
+.pay-check{width:66px;height:66px;border-radius:50%;background:var(--emerald);margin:0 auto 13px;display:flex;align-items:center;justify-content:center;font-size:1.9rem;animation:pop .4s ease}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.two-col{display:grid;grid-template-columns:1fr 305px;gap:26px;align-items:start}
+@media(max-width:900px){.two-col{grid-template-columns:1fr}}
+.sticky-r{position:sticky;top:86px}
+.fab{position:fixed;bottom:24px;right:24px;width:52px;height:52px;border-radius:50%;background:var(--gold);color:#fff;font-size:1.4rem;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 22px rgba(201,153,59,.5);cursor:pointer;z-index:800;border:none;transition:var(--ease)}
+.fab:hover{transform:scale(1.1)}
+.empty{text-align:center;padding:38px 16px;color:var(--muted)}
+.empty .ei{font-size:2.6rem;margin-bottom:10px}
+.empty h3{font-size:1.05rem;color:var(--navy);margin-bottom:4px}
+.div_{height:1px;background:var(--border);margin:18px 0}
+.ghc-mock{border-radius:10px;padding:14px 16px;background:linear-gradient(135deg,#006B3F,#0D6B3F);color:#fff;position:relative;overflow:hidden;margin:10px 0}
+.ghc-mock::before{content:"GHANA CARD";position:absolute;top:7px;right:10px;font-size:.57rem;letter-spacing:2.5px;opacity:.35;font-weight:700}
+.ghc-chip{width:28px;height:20px;background:var(--gold2);border-radius:3px;margin-bottom:8px}
+.footer{background:var(--navy);color:rgba(255,255,255,.52);padding:44px 20px 20px}
+.fg_{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:26px;max-width:1200px;margin:0 auto 26px}
+@media(max-width:768px){.fg_{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.fg_{grid-template-columns:1fr}}
+.footer h3{font-family:"Cormorant Garamond",serif;font-size:1.4rem;color:#fff;margin-bottom:8px}
+.footer h4{font-size:.81rem;font-weight:600;color:#fff;margin-bottom:9px}
+.footer ul{list-style:none}
+.footer ul li{margin-bottom:5px;font-size:.79rem}
+.footer ul li a{color:rgba(255,255,255,.5);transition:var(--ease);cursor:pointer}
+.footer ul li a:hover{color:var(--gold)}
+.footer-bt{max-width:1200px;margin:0 auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.73rem}
+.progress_{height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:var(--gold);border-radius:4px;transition:width .6s}
+</style>
+</head>
+<body>
+<!-- TOASTS -->
+<div id="toasts"></div>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="nav-in">
+    <div class="logo" onclick="go('landing')">&#127968; Nest<em>GH</em></div>
+    <div class="hbg" onclick="document.getElementById('navlinks').classList.toggle('open')"><span></span><span></span><span></span></div>
+    <div class="nav-links" id="navlinks">
+      <span class="nl" onclick="go('browse')">Browse</span>
+      <span class="nl" onclick="go('universities')">&#127979; Universities</span>
+      <div id="nv-guest" style="display:flex;align-items:center;gap:6px">
+        <span class="nl" onclick="go('user-login')">Sign In</span>
+        <button class="btn bp bsm" onclick="go('user-signup')">Get Started</button>
+        <button class="btn bsm" style="border:1.5px solid var(--gold);color:var(--gold2);border-radius:7px;padding:7px 13px;font-size:.79rem;background:transparent" onclick="go('landlord-login')">&#127962; Landlord</button>
+      </div>
+      <div id="nv-user" style="display:none;align-items:center;gap:7px">
+        <span id="nv-uname" style="color:rgba(255,255,255,.7);font-size:.83rem"></span>
+        <div class="nav-av" id="nv-uav" onclick="go('user-dashboard')">U</div>
+        <button class="btn bg_ bsm" onclick="logout()" style="color:rgba(255,255,255,.55)">Logout</button>
+      </div>
+      <div id="nv-landlord" style="display:none;align-items:center;gap:7px">
+        <span style="color:var(--gold);font-size:.75rem;font-weight:500">&#127962; Landlord</span>
+        <div class="nav-av" style="background:var(--coral)" onclick="go('landlord-dashboard')">L</div>
+        <button class="btn bg_ bsm" onclick="logout()" style="color:rgba(255,255,255,.55)">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ LANDING ═══ -->
+<div id="page-landing" class="page">
+  <section class="hero">
+    <div class="hero-ct">
+      <div class="hero-ey">&#127468;&#127469; Ghana&#39;s #1 Accommodation Platform</div>
+      <h1 class="hero-h">Find Your Perfect<br><em>Space in Ghana</em></h1>
+      <p class="hero-sub">Verified rooms, apartments &amp; student hostels near every Ghanaian university. Book securely online.</p>
+      <div class="hero-feats">
+        <div class="hero-feat"><span>&#10003;</span> Ghana Card Verified Landlords</div>
+        <div class="hero-feat"><span>&#10003;</span> Paystack Secure Payments</div>
+        <div class="hero-feat"><span>&#10003;</span> AI-Powered Search</div>
+        <div class="hero-feat"><span>&#10003;</span> All 73 Universities Covered</div>
+      </div>
+      <div class="hero-modes" style="margin-top:22px">
+        <div class="hero-mode on" onclick="setMode('rent',this)">&#127968; Rent a Room / Apartment</div>
+        <div class="hero-mode" onclick="setMode('hostel',this)">&#127979; Find Student Hostel</div>
+      </div>
+      <div id="sb-rent" class="sbar">
+        <div class="fg_" style="margin:0"><label class="fl" style="color:var(--navy)">Location</label>
+          <select class="fi" id="sh-loc"><option value="">All Areas</option><option>East Legon</option><option>Osu</option><option>Lapaz</option><option>Adenta</option><option>Kasoa</option><option>Madina</option><option>Tema</option><option>Accra Central</option><option>Kumasi</option><option>Takoradi</option><option>Tamale</option><option>Cape Coast</option></select></div>
+        <div class="fg_" style="margin:0"><label class="fl" style="color:var(--navy)">Property Type</label>
+          <select class="fi" id="sh-type"><option value="">Any Type</option><option>Room</option><option>Apartment</option><option>Studio</option><option>Self-contained</option><option>Chamber &amp; Hall</option><option>Townhouse</option></select></div>
+        <div class="fg_" style="margin:0"><label class="fl" style="color:var(--navy)">Max Price / Month</label>
+          <select class="fi" id="sh-price"><option value="">Any Price</option><option value="500">GHS 500</option><option value="1000">GHS 1,000</option><option value="2000">GHS 2,000</option><option value="3000">GHS 3,000</option><option value="5000">GHS 5,000+</option></select></div>
+        <button class="btn bp blg" onclick="doSearch()">&#128269; Search</button>
+      </div>
+      <div id="sb-hostel" class="sbar" style="display:none">
+        <div class="fg_" style="margin:0"><label class="fl" style="color:var(--navy)">University</label>
+          <select class="fi" id="sh-uni"><option value="">Select University...</option></select></div>
+        <div class="fg_" style="margin:0"><label class="fl" style="color:var(--navy)">Room Type</label>
+          <select class="fi"><option>Single Room</option><option>Double Room</option><option>Triple Room</option><option>Executive Room</option></select></div>
+        <div class="fg_" style="margin:0"><label class="fl" style="color:var(--navy)">Gender</label>
+          <select class="fi"><option>Mixed</option><option>Male Only</option><option>Female Only</option></select></div>
+        <button class="btn bp blg" onclick="go('universities')">&#127979; Find Hostel</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hstat-n">2,400+</div><div class="hstat-l">Active Listings</div></div>
+        <div><div class="hstat-n">840+</div><div class="hstat-l">Verified Landlords</div></div>
+        <div><div class="hstat-n">73</div><div class="hstat-l">Universities Covered</div></div>
+        <div><div class="hstat-n">500+</div><div class="hstat-l">Student Hostels</div></div>
+        <div><div class="hstat-n">12k+</div><div class="hstat-l">Happy Tenants</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Listings -->
+  <section class="sec" style="background:var(--cream)">
+    <div class="container">
+      <div class="sh_"><p class="sey">&#10024; Popular Listings</p><h2 class="stl">Featured Accommodations</h2><p class="sst">Verified, quality rooms and apartments across Ghana</p></div>
+      <div class="g3" id="land-list"></div>
+      <div style="text-align:center;margin-top:26px"><button class="btn bn blg" onclick="go('browse')">View All Listings &#8594;</button></div>
+    </div>
+  </section>
+
+  <!-- Universities -->
+  <section class="sec" style="background:#fff">
+    <div class="container">
+      <div class="sh_"><p class="sey">&#127979; Campus Living</p><h2 class="stl">Universities &amp; Student Hostels</h2><p class="sst">Click your university to browse verified hostels. Book online and pay for the full academic year.</p></div>
+      <div id="land-unis" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:15px"></div>
+      <div style="text-align:center;margin-top:26px"><button class="btn bp blg" onclick="go('universities')">Explore All 73 Universities &#8594;</button></div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="sec" style="background:var(--cream)">
+    <div class="container">
+      <div class="sh_"><p class="sey">&#128506; Process</p><h2 class="stl">How NestGH Works</h2></div>
+      <div class="g3">
+        <div style="text-align:center;padding:18px"><div style="width:56px;height:56px;border-radius:50%;background:var(--gold3);margin:0 auto 13px;display:flex;align-items:center;justify-content:center;font-size:1.4rem">&#128269;</div><h3 style="font-size:1.2rem;color:var(--navy);margin-bottom:6px">1. Browse &amp; Discover</h3><p style="font-size:.85rem;color:var(--muted)">Search verified rooms or student hostels. Filter by university, price, type, and amenities.</p></div>
+        <div style="text-align:center;padding:18px"><div style="width:56px;height:56px;border-radius:50%;background:var(--gold3);margin:0 auto 13px;display:flex;align-items:center;justify-content:center;font-size:1.4rem">&#128179;</div><h3 style="font-size:1.2rem;color:var(--navy);margin-bottom:6px">2. Pay Securely Online</h3><p style="font-size:.85rem;color:var(--muted)">Students book for a full academic year with one Paystack payment. Instant confirmation.</p></div>
+        <div style="text-align:center;padding:18px"><div style="width:56px;height:56px;border-radius:50%;background:var(--gold3);margin:0 auto 13px;display:flex;align-items:center;justify-content:center;font-size:1.4rem">&#128273;</div><h3 style="font-size:1.2rem;color:var(--navy);margin-bottom:6px">3. Move In &amp; Settle</h3><p style="font-size:.85rem;color:var(--muted)">Get instant confirmation. Show up with your student ID and booking reference. That&#39;s it!</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Landlord CTA -->
+  <section class="sec" style="background:var(--navy);padding:54px 20px">
+    <div class="container" style="text-align:center">
+      <p style="color:var(--gold);font-size:.7rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">&#127962; For Landlords &amp; Hostel Operators</p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:#fff;margin-bottom:10px">List Your Property Today</h2>
+      <p style="color:rgba(255,255,255,.58);max-width:460px;margin:0 auto 22px;font-size:.9rem">Ghana Card verified. Earn consistently. Reach 12,000+ students and tenants across all 16 regions.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="btn bp blg" onclick="go('landlord-signup')">Register as Landlord</button>
+        <button class="btn blg" style="border:1.5px solid rgba(255,255,255,.28);color:#fff;background:transparent" onclick="go('landlord-login')">I Have an Account</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="fg_">
+      <div><h3>&#127968; NestGH</h3><p style="font-size:.8rem;line-height:1.65">Ghana&#39;s most trusted accommodation platform. Verified landlords, student hostels near every campus, and secure Paystack payments.</p>
+        <div style="margin-top:12px;display:flex;gap:10px"><span style="font-size:1.3rem;cursor:pointer">&#128152;</span><span style="font-size:1.3rem;cursor:pointer">&#128038;</span><span style="font-size:1.3rem;cursor:pointer">&#128248;</span><span style="font-size:1.3rem;cursor:pointer">&#128172;</span></div>
+      </div>
+      <div><h4>For Tenants</h4><ul><li><a onclick="go('browse')">Browse Listings</a></li><li><a onclick="go('universities')">Student Hostels</a></li><li><a onclick="go('user-dashboard')">AI Chat Agent</a></li><li><a>Safety Tips</a></li><li><a>How It Works</a></li></ul></div>
+      <div><h4>For Landlords</h4><ul><li><a onclick="go('landlord-signup')">List Property</a></li><li><a>Ghana Card Verify</a></li><li><a>Hostel Operators</a></li><li><a>Pricing &amp; Fees</a></li><li><a>Support</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a>About NestGH</a></li><li><a>Blog</a></li><li><a>Careers</a></li><li><a>Contact Us</a></li><li><a>Privacy Policy</a></li></ul></div>
+    </div>
+    <div class="footer-bt"><span>&#169; 2025 NestGH. Built with &#10084;&#65039; for Ghana &#127468;&#127469;</span><span>&#128274; Secured by Paystack &#183; &#128272; Ghana Card Verified</span></div>
+  </footer>
+</div>
+
+<!-- ═══ BROWSE ═══ -->
+<div id="page-browse" class="page">
+  <div class="ph"><div class="ph-in">
+    <h1>Find Your Space in Ghana</h1><p>Verified rooms, apartments &amp; houses — all regions</p>
+    <div class="ph-filters">
+      <select class="fi ph-fi" id="br-loc"><option value="">All Locations</option><option>East Legon</option><option>Osu</option><option>Lapaz</option><option>Adenta</option><option>Kasoa</option><option>Madina</option><option>Tema</option><option>Accra Central</option><option>Kumasi</option><option>Takoradi</option><option>Tamale</option><option>Cape Coast</option><option>Airport Residential</option></select>
+      <select class="fi ph-fi" id="br-type"><option value="">All Types</option><option>Room</option><option>Apartment</option><option>Studio</option><option>Self-contained</option><option>Chamber &amp; Hall</option><option>Townhouse</option></select>
+      <select class="fi ph-fi" id="br-price"><option value="">Any Price</option><option value="500">Under GHS 500</option><option value="1000">Under GHS 1,000</option><option value="2000">Under GHS 2,000</option><option value="3000">Under GHS 3,000</option><option value="5000">Under GHS 5,000</option></select>
+      <button class="btn bp" onclick="renderBrowse()">&#128269; Filter</button>
+    </div>
+  </div></div>
+  <div class="container" style="padding-top:26px;padding-bottom:42px">
+    <div id="br-count" style="color:var(--muted);margin-bottom:13px;font-size:.86rem"></div>
+    <div class="g3" id="br-grid"></div>
+    <div id="br-empty" class="empty hidden"><div class="ei">&#127968;</div><h3>No Listings Found</h3><p>Try different filters or <a onclick="go('universities')" style="color:var(--gold);cursor:pointer">browse student hostels</a></p></div>
+  </div>
+</div>
+
+<!-- ═══ LISTING DETAIL ═══ -->
+<div id="page-listing" class="page">
+  <div class="container" style="padding-top:24px;padding-bottom:42px;max-width:940px">
+    <button class="btn bg_" onclick="goBack()" style="margin-bottom:13px">&#8592; Back</button>
+    <div id="listing-det"></div>
+  </div>
+</div>
+
+<!-- ═══ UNIVERSITIES ═══ -->
+<div id="page-universities" class="page">
+  <div class="ph"><div class="ph-in">
+    <h1>&#127979; Ghanaian Universities</h1>
+    <p>Click your university to browse verified hostels and book for the 2025/2026 academic year</p>
+  </div></div>
+  <div class="sec" style="padding-top:34px">
+    <div class="container">
+      <div class="uni-search"><input id="uni-q" placeholder="Search by name, abbreviation or location..." oninput="filterUnis()"></div>
+      <div class="uni-filter-bar">
+        <div class="uf-btn on" onclick="setUniCat('all',this)">All Universities</div>
+        <div class="uf-btn" onclick="setUniCat('public',this)">&#127963; Public</div>
+        <div class="uf-btn" onclick="setUniCat('technical',this)">&#9881;&#65039; Technical</div>
+        <div class="uf-btn" onclick="setUniCat('private',this)">&#127979; Private</div>
+      </div>
+      <div id="unis-wrap"></div>
+      <div id="unis-empty" class="empty hidden"><div class="ei">&#127979;</div><h3>No universities found</h3><p>Try a different search term</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ UNIVERSITY DETAIL ═══ -->
+<div id="page-uni-detail" class="page">
+  <div class="udh" id="udh-wrap">
+    <div class="udh-in">
+      <button onclick="go('universities')" style="background:rgba(255,255,255,.12);color:#fff;border-radius:6px;padding:6px 14px;font-size:.8rem;cursor:pointer;border:1px solid rgba(255,255,255,.2);margin-bottom:13px">&#8592; All Universities</button>
+      <div class="udh-logo" id="udh-logo"></div>
+      <h1 id="udh-name"></h1>
+      <p id="udh-meta"></p>
+      <div class="udh-tabs">
+        <button class="udh-tab on" onclick="setUniTab('hostels',this)">&#127968; Hostels</button>
+        <button class="udh-tab" onclick="setUniTab('info',this)">&#8505;&#65039; About</button>
+        <button class="udh-tab" onclick="setUniTab('map',this)">&#128205; Location</button>
+      </div>
+    </div>
+  </div>
+  <div class="container" style="padding-top:28px;padding-bottom:44px">
+    <div id="ud-hostels">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:17px">
+        <div><h2 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--navy)" id="ud-hcount">Hostels</h2><p style="font-size:.82rem;color:var(--muted)">All hostels within walking or driving distance of campus</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select class="fi" style="width:auto;font-size:.8rem;padding:7px 12px" id="hf-type" onchange="renderUniHostels()"><option value="">All Room Types</option><option>Single Room</option><option>Double Room</option><option>Triple Room</option><option>Executive Room</option></select>
+          <select class="fi" style="width:auto;font-size:.8rem;padding:7px 12px" id="hf-gender" onchange="renderUniHostels()"><option value="">All Genders</option><option>Male Only</option><option>Female Only</option><option>Mixed</option></select>
+        </div>
+      </div>
+      <div class="g3" id="uni-hgrid"></div>
+      <div id="uni-hempty" class="empty hidden"><div class="ei">&#127968;</div><h3>No hostels for this university yet</h3><p>Check back soon or <a onclick="go('browse')" style="color:var(--gold);cursor:pointer">browse all listings</a></p></div>
+    </div>
+    <div id="ud-info" style="display:none"><div class="card"><div class="cb" id="ud-info-body"></div></div></div>
+    <div id="ud-map" style="display:none">
+      <div class="card"><div class="cb">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--navy);margin-bottom:12px">&#128205; Campus Location</h3>
+        <div id="ud-map-addr" style="font-size:.88rem;color:var(--muted);margin-bottom:14px"></div>
+        <div style="background:var(--gold3);border-radius:var(--r);padding:22px;text-align:center">
+          <div style="font-size:3rem;margin-bottom:10px">&#128506;&#65039;</div>
+          <p style="font-size:.86rem;color:var(--navy);margin-bottom:13px">Open the campus location in Google Maps for directions and nearby services.</p>
+          <button class="btn bp" onclick="openGMaps()">Open in Google Maps &#8599;</button>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HOSTEL DETAIL ═══ -->
+<div id="page-hostel-detail" class="page">
+  <div class="container" style="padding-top:24px;padding-bottom:44px;max-width:940px">
+    <button class="btn bg_" onclick="goBack()" style="margin-bottom:13px">&#8592; Back</button>
+    <div id="hostel-det"></div>
+  </div>
+</div>
+
+<!-- ═══ USER SIGNUP ═══ -->
+<div id="page-user-signup" class="page auth-pg">
+  <div class="auth-box">
+    <div class="auth-logo"><h2>&#127968; NestGH</h2><p>Create your tenant account</p></div>
+    <div class="frow">
+      <div class="fg_"><label class="fl">First Name *</label><input class="fi" id="us-fn" placeholder="Kwame"></div>
+      <div class="fg_"><label class="fl">Last Name *</label><input class="fi" id="us-ln" placeholder="Asante"></div>
+    </div>
+    <div class="fg_"><label class="fl">Email Address *</label><input class="fi" id="us-em" type="email" placeholder="kwame@example.com"></div>
+    <div class="fg_"><label class="fl">Phone Number *</label><input class="fi" id="us-ph" placeholder="+233 24 000 0000"></div>
+    <div class="fg_"><label class="fl">Password *</label><input class="fi" id="us-pw" type="password" placeholder="Min 8 characters"></div>
+    <div class="fg_"><label class="fl">Confirm Password *</label><input class="fi" id="us-cp" type="password" placeholder="Repeat password"></div>
+    <button class="btn bp bbl blg" onclick="userSignup()">Create Account</button>
+    <div class="auth-sw">Already have an account? <a onclick="go('user-login')">Sign In</a></div>
+    <div class="auth-sep"><span>are you a landlord?</span></div>
+    <button class="btn bo bbl" onclick="go('landlord-signup')" style="color:var(--navy)">&#127962; Register as Landlord</button>
+  </div>
+</div>
+
+<!-- ═══ USER LOGIN ═══ -->
+<div id="page-user-login" class="page auth-pg">
+  <div class="auth-box">
+    <div class="auth-logo"><h2>&#127968; NestGH</h2><p>Welcome back</p></div>
+    <div class="fg_"><label class="fl">Email Address</label><input class="fi" id="ul-em" type="email" placeholder="your@email.com"></div>
+    <div class="fg_"><label class="fl">Password</label><input class="fi" id="ul-pw" type="password" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;"></div>
+    <button class="btn bp bbl blg" onclick="userLogin()">Sign In</button>
+    <div class="auth-sw">No account? <a onclick="go('user-signup')">Sign Up Free</a></div>
+    <div class="auth-sep"><span>or</span></div>
+    <button class="btn bo bbl" onclick="demoLogin('user')" style="color:var(--navy);margin-bottom:8px">&#128640; Demo &#8212; Enter as Tenant</button>
+    <button class="btn bbl" onclick="go('landlord-login')" style="border:1.5px solid var(--border);color:var(--muted);font-size:.82rem;border-radius:8px;padding:10px">&#127962; I&#39;m a Landlord &#8594;</button>
+  </div>
+</div>
+
+<!-- ═══ LANDLORD SIGNUP (multi-step Ghana Card) ═══ -->
+<div id="page-landlord-signup" class="page auth-pg" style="align-items:flex-start;padding-top:90px">
+  <div class="auth-box" style="max-width:515px">
+    <div class="auth-logo"><h2>&#127962; Landlord Registration</h2><p>Become a verified NestGH landlord</p></div>
+    <div class="ghc-steps" id="ls-steps">
+      <div class="ghc-step act" id="lsi-1"><div class="ghc-num">1</div><div class="ghc-lbl">Details</div></div>
+      <div class="ghc-step" id="lsi-2"><div class="ghc-num">2</div><div class="ghc-lbl">Ghana Card</div></div>
+      <div class="ghc-step" id="lsi-3"><div class="ghc-num">3</div><div class="ghc-lbl">Face ID</div></div>
+      <div class="ghc-step" id="lsi-4"><div class="ghc-num">4</div><div class="ghc-lbl">Done &#10003;</div></div>
+    </div>
+    <!-- Step 1 -->
+    <div id="lss-1">
+      <div class="frow"><div class="fg_"><label class="fl">First Name *</label><input class="fi" id="ls-fn" placeholder="Kofi"></div><div class="fg_"><label class="fl">Last Name *</label><input class="fi" id="ls-ln" placeholder="Mensah"></div></div>
+      <div class="fg_"><label class="fl">Email *</label><input class="fi" id="ls-em" type="email" placeholder="kofi@example.com"></div>
+      <div class="fg_"><label class="fl">Phone Number *</label><input class="fi" id="ls-ph" placeholder="+233 24 000 0000"></div>
+      <div class="fg_"><label class="fl">Password *</label><input class="fi" id="ls-pw" type="password" placeholder="Min 8 characters"></div>
+      <div class="fg_"><label class="fl">Confirm Password *</label><input class="fi" id="ls-cp" type="password" placeholder="Repeat password"></div>
+      <button class="btn bp bbl blg" onclick="lsStep(1)">Continue &#8594;</button>
+      <div class="auth-sw">Already registered? <a onclick="go('landlord-login')">Sign In</a></div>
+    </div>
+    <!-- Step 2: Ghana Card -->
+    <div id="lss-2" class="hidden">
+      <div style="background:var(--gold3);border-radius:9px;padding:13px;margin-bottom:16px;font-size:.82rem;color:var(--navy)">&#128274; <strong>Identity Verification Required.</strong> Ghana Card verification ensures trust and safety for all NestGH users on both sides.</div>
+      <div class="fg_"><label class="fl">Ghana Card Number *</label>
+        <input class="fi" id="ls-gcn" placeholder="GHA-000000000-0" style="font-family:monospace;letter-spacing:1px" oninput="fmtGhc(this)">
+        <div class="fhint">Format: GHA-XXXXXXXXX-X &nbsp;(e.g. GHA-123456789-5)</div>
+      </div>
+      <div id="ghc-card-prev" class="ghc-mock hidden">
+        <div class="ghc-chip"></div>
+        <div style="font-size:.68rem;opacity:.65;margin-bottom:3px">REPUBLIC OF GHANA</div>
+        <div style="font-weight:600;font-size:.92rem" id="ghc-prev-nm"></div>
+        <div style="font-size:.71rem;opacity:.75;font-family:monospace;margin-top:2px" id="ghc-prev-num"></div>
+      </div>
+      <div class="frow" style="margin-top:13px">
+        <div><label class="fl" style="margin-bottom:5px">Front of Card *</label>
+          <div class="iub" id="iub-f" onclick="document.getElementById('gc-f').click()">
+            <input type="file" id="gc-f" accept="image/*" onchange="handleGhcImg(this,'front')">
+            <div id="iub-f-c"><div style="font-size:1.7rem;margin-bottom:4px">&#128196;</div><div style="font-size:.77rem;color:var(--muted)">Upload front</div></div>
+          </div>
+        </div>
+        <div><label class="fl" style="margin-bottom:5px">Back of Card *</label>
+          <div class="iub" id="iub-b" onclick="document.getElementById('gc-b').click()">
+            <input type="file" id="gc-b" accept="image/*" onchange="handleGhcImg(this,'back')">
+            <div id="iub-b-c"><div style="font-size:1.7rem;margin-bottom:4px">&#128196;</div><div style="font-size:.77rem;color:var(--muted)">Upload back</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:13px">
+        <button class="btn bo" onclick="lsGoto(1)">&#8592; Back</button>
+        <button class="btn bp" style="flex:1" onclick="lsStep(2)">Continue &#8594;</button>
+      </div>
+    </div>
+    <!-- Step 3: Face ID -->
+    <div id="lss-3" class="hidden">
+      <div style="text-align:center;margin-bottom:15px">
+        <div class="face-ring"><div id="face-ic" style="font-size:2.7rem">&#128100;</div><div class="face-spin"></div></div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--navy);margin-bottom:4px">Face Verification</h3>
+        <p style="font-size:.81rem;color:var(--muted)">Upload a clear selfie that matches your Ghana Card photo</p>
+      </div>
+      <div class="iub" id="iub-sf" onclick="document.getElementById('sf-up').click()">
+        <input type="file" id="sf-up" accept="image/*" onchange="handleSelfie(this)">
+        <div id="sf-ct"><div style="font-size:1.7rem;margin-bottom:5px">&#128248;</div><div style="font-size:.84rem;color:var(--muted)">Tap to upload selfie</div><div style="font-size:.74rem;color:var(--muted);margin-top:2px">Face must be clearly visible and well-lit</div></div>
+      </div>
+      <div id="sf-prog" class="hidden" style="margin-top:11px;background:#D1FAE5;border-radius:8px;padding:11px;font-size:.81rem;color:var(--emerald)">&#10003; Face matched! Verifying identity...<div class="pbar"><div class="pfill" id="pf-bar"></div></div></div>
+      <div style="display:flex;gap:8px;margin-top:13px">
+        <button class="btn bo" onclick="lsGoto(2)">&#8592; Back</button>
+        <button class="btn bp" id="sf-cont" style="flex:1" disabled onclick="lsStep(3)">Continue &#8594;</button>
+      </div>
+    </div>
+    <!-- Step 4: Success -->
+    <div id="lss-4" class="hidden" style="text-align:center;padding:10px 0">
+      <div style="font-size:3.4rem;margin-bottom:13px">&#127881;</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.65rem;color:var(--navy);margin-bottom:6px">Registration Successful!</h2>
+      <p style="color:var(--muted);margin-bottom:6px;font-size:.89rem">Your Ghana Card is under verification (1&#8211;2 hours).</p>
+      <span class="badge bgold" style="margin-bottom:16px">&#128336; Verification Pending</span>
+      <div style="background:var(--gold3);border-radius:10px;padding:15px;text-align:left;margin-bottom:16px;font-size:.82rem">
+        <strong style="color:var(--navy)">What happens next:</strong>
+        <ul style="margin-top:7px;padding-left:15px;color:var(--navy);line-height:1.9">
+          <li>Our team verifies your Ghana Card details</li>
+          <li>You&#39;ll receive an email confirmation</li>
+          <li>Your &#128272; Verified Landlord badge will be activated</li>
+          <li>Start listing properties and earning immediately</li>
+        </ul>
+      </div>
+      <button class="btn bp bbl blg" onclick="finishLsSignup()">Go to Dashboard &#8594;</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ LANDLORD LOGIN ═══ -->
+<div id="page-landlord-login" class="page auth-pg">
+  <div class="auth-box">
+    <div class="auth-logo"><h2>&#127962; Landlord Portal</h2><p>Sign in to manage your properties</p></div>
+    <div class="fg_"><label class="fl">Email Address</label><input class="fi" id="ll-em" type="email" placeholder="your@email.com"></div>
+    <div class="fg_"><label class="fl">Password</label><input class="fi" id="ll-pw" type="password" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;"></div>
+    <button class="btn bp bbl blg" onclick="landlordLogin()">Sign In</button>
+    <div class="auth-sep"><span>or</span></div>
+    <button class="btn bo bbl" onclick="demoLogin('landlord')" style="color:var(--navy);margin-bottom:8px">&#128640; Demo &#8212; Enter as Landlord</button>
+    <div class="auth-sw">New landlord? <a onclick="go('landlord-signup')">Register Here</a></div>
+  </div>
+</div>
+
+<!-- ═══ USER DASHBOARD ═══ -->
+<div id="page-user-dashboard" class="page">
+  <button class="sb-tog" id="u-tog" onclick="toggleSB('user')">&#9776;</button>
+  <div class="dash">
+    <div class="sidebar slide" id="u-sb">
+      <div class="sb-brand"><div class="sb-role">Tenant Portal</div><div class="sb-name" id="u-sb-nm"></div></div>
+      <div class="sb-sec">
+        <div class="sb-lnk on" onclick="uTab('home')"><span class="ic">&#127968;</span> Dashboard</div>
+        <div class="sb-lnk" onclick="go('browse')"><span class="ic">&#128269;</span> Browse Listings</div>
+        <div class="sb-lnk" onclick="go('universities')"><span class="ic">&#127979;</span> Student Hostels</div>
+        <div class="sb-lnk" onclick="uTab('bookings')"><span class="ic">&#128197;</span> My Bookings</div>
+        <div class="sb-lnk" onclick="uTab('saved')"><span class="ic">&#10084;&#65039;</span> Saved Listings</div>
+        <div class="sb-lnk" onclick="uTab('chat')"><span class="ic">&#129302;</span> AI Chat Agent</div>
+      </div>
+      <div class="sb-sec"><div class="sb-head">Account</div>
+        <div class="sb-lnk" onclick="uTab('profile')"><span class="ic">&#128100;</span> Profile</div>
+        <div class="sb-lnk" onclick="uTab('settings')"><span class="ic">&#9881;&#65039;</span> Settings</div>
+        <div class="sb-lnk" onclick="logout()"><span class="ic">&#128682;</span> Logout</div>
+      </div>
+    </div>
+    <div class="mc-area full" id="u-main">
+      <!-- HOME -->
+      <div id="ut-home" class="tp on">
+        <h1 style="font-family:'Cormorant Garamond',serif;font-size:1.85rem;color:var(--navy);margin-bottom:3px">Welcome back, <span id="u-wname"></span> &#128075;</h1>
+        <p style="color:var(--muted);margin-bottom:20px;font-size:.89rem">Find your perfect space in Ghana</p>
+        <div class="g4" style="margin-bottom:24px">
+          <div class="stat"><div class="sv" id="us-active">0</div><div class="sl">Active Bookings</div></div>
+          <div class="stat" style="border-color:var(--coral)"><div class="sv" id="us-pend">0</div><div class="sl">Pending</div></div>
+          <div class="stat" style="border-color:var(--emerald)"><div class="sv" id="us-saved">0</div><div class="sl">Saved Listings</div></div>
+          <div class="stat" style="border-color:#8B5CF6"><div class="sv" id="us-spent">GHS 0</div><div class="sl">Total Paid</div></div>
+        </div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--navy);margin-bottom:13px">Recommended For You</h2>
+        <div class="g3" id="u-rec"></div>
+        <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn bn" onclick="go('browse')">Browse All Rentals</button>
+          <button class="btn bp" onclick="go('universities')">&#127979; Find Student Hostel</button>
+        </div>
+      </div>
+      <!-- BOOKINGS -->
+      <div id="ut-bookings" class="tp">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.65rem;color:var(--navy)">My Bookings</h2>
+          <div class="tabs" style="margin:0;border:none">
+            <button class="tb on" onclick="filterUBk('all',this)">All</button>
+            <button class="tb" onclick="filterUBk('paid',this)">Paid</button>
+            <button class="tb" onclick="filterUBk('confirmed',this)">Confirmed</button>
+            <button class="tb" onclick="filterUBk('pending',this)">Pending</button>
+          </div>
+        </div>
+        <div id="u-bklist"></div>
+      </div>
+      <!-- SAVED -->
+      <div id="ut-saved" class="tp">
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.65rem;color:var(--navy);margin-bottom:16px">Saved Listings</h2>
+        <div class="g3" id="u-savedgrid"></div>
+        <div id="u-save-empty" class="empty hidden"><div class="ei">&#10084;&#65039;</div><h3>No Saved Listings Yet</h3><p>Browse listings and tap &#129293; to save them here</p><button class="btn bp" style="margin-top:11px" onclick="go('browse')">Browse Now</button></div>
+      </div>
+      <!-- CHAT -->
+      <div id="ut-chat" class="tp">
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.65rem;color:var(--navy);margin-bottom:5px">AI Chat Agent &#129302;</h2>
+        <p style="color:var(--muted);margin-bottom:14px;font-size:.86rem">Ask me anything &#8212; rooms, hostels, universities, prices, neighbourhoods. I know it all!</p>
+        <div class="chat-wrap">
+          <div class="chat-hd">
+            <div class="chat-av">&#129302;</div>
+            <div><div style="font-weight:500;font-size:.93rem">NestGH Assistant</div><div class="chat-online">Online &#183; Powered by Claude AI</div></div>
+            <button onclick="clearChat()" style="margin-left:auto;background:rgba(255,255,255,.1);color:#fff;border-radius:6px;padding:5px 11px;font-size:.74rem;border:none;cursor:pointer">Clear</button>
+          </div>
+          <div class="chat-msgs" id="chat-msgs">
+            <div class="mr bot">
+              <div class="chat-av" style="width:28px;height:28px;font-size:.82rem;flex-shrink:0">&#129302;</div>
+              <div><div class="mb3">Hello! &#128075; I&#39;m your NestGH AI assistant. I can help you find accommodation across Ghana &#8212; rooms, apartments, or student hostels near any of our 73 universities.<br><br>What are you looking for today?</div><div class="mtime">Now</div></div>
+            </div>
+          </div>
+          <div class="chat-in">
+            <input id="chat-inp" placeholder="Ask about rooms, universities, prices, areas..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}">
+            <button class="btn bp" style="border-radius:50%;width:42px;height:42px;padding:0;flex-shrink:0;font-size:1rem" onclick="sendChat()">&#10148;</button>
+          </div>
+        </div>
+        <div style="margin-top:13px">
+          <p style="font-size:.76rem;color:var(--muted);margin-bottom:7px">Quick questions:</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button onclick="quickChat('Find me a cheap room in Lapaz under GHS 800')" style="border:1px solid var(--border);color:var(--navy);border-radius:100px;padding:5px 11px;font-size:.74rem;background:#fff;cursor:pointer">Cheap room in Lapaz</button>
+            <button onclick="quickChat('What hostels are near KNUST Kumasi?')" style="border:1px solid var(--border);color:var(--navy);border-radius:100px;padding:5px 11px;font-size:.74rem;background:#fff;cursor:pointer">Hostels near KNUST</button>
+            <button onclick="quickChat('How does the hostel booking process work on NestGH?')" style="border:1px solid var(--border);color:var(--navy);border-radius:100px;padding:5px 11px;font-size:.74rem;background:#fff;cursor:pointer">How booking works</button>
+            <button onclick="quickChat('What areas in Accra are good for students?')" style="border:1px solid var(--border);color:var(--navy);border-radius:100px;padding:5px 11px;font-size:.74rem;background:#fff;cursor:pointer">Best student areas in Accra</button>
+          </div>
+        </div>
+      </div>
+      <!-- PROFILE -->
+      <div id="ut-profile" class="tp">
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.65rem;color:var(--navy);margin-bottom:16px">My Profile</h2>
+        <div style="max-width:460px">
+          <div class="card"><div class="cb">
+            <div style="text-align:center;margin-bottom:18px">
+              <div style="width:68px;height:68px;border-radius:50%;border:3px solid var(--gold);margin:0 auto 9px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;background:var(--gold3);font-family:'Cormorant Garamond',serif;color:var(--navy)" id="u-av-ic">U</div>
+              <div style="font-weight:600" id="u-pf-nm"></div>
+              <div style="font-size:.8rem;color:var(--muted)" id="u-pf-em"></div>
+            </div>
+            <div class="fg_"><label class="fl">Full Name</label><input class="fi" id="pf-name"></div>
+            <div class="fg_"><label class="fl">Email Address</label><input class="fi" id="pf-email" readonly style="background:#f9f9f9"></div>
+            <div class="fg_"><label class="fl">Phone Number</label><input class="fi" id="pf-phone"></div>
+            <div class="fg_"><label class="fl">Your Location</label>
+              <select class="fi" id="pf-loc"><option>Accra</option><option>Kumasi</option><option>Takoradi</option><option>Tamale</option><option>Cape Coast</option></select>
+            </div>
+            <button class="btn bp bbl" onclick="saveProfile()">Save Changes</button>
+          </div></div>
+        </div>
+      </div>
+      <!-- SETTINGS -->
+      <div id="ut-settings" class="tp">
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.65rem;color:var(--navy);margin-bottom:16px">Settings</h2>
+        <div style="max-width:460px">
+          <div class="card"><div class="cb">
+            <h3 style="font-size:.96rem;color:var(--navy);margin-bottom:13px">Notifications</h3>
+            <div style="display:flex;flex-direction:column;gap:13px">
+              <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:.87rem">Email alerts for new listings</span><input type="checkbox" checked style="accent-color:var(--gold);width:17px;height:17px"></div>
+              <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:.87rem">Booking status updates</span><input type="checkbox" checked style="accent-color:var(--gold);width:17px;height:17px"></div>
+              <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:.87rem">Price drop alerts</span><input type="checkbox" style="accent-color:var(--gold);width:17px;height:17px"></div>
+              <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:.87rem">NestGH newsletter</span><input type="checkbox" style="accent-color:var(--gold);width:17px;height:17px"></div>
+            </div>
+            <div class="div_"></div>
+            <h3 style="font-size:.96rem;color:var(--navy);margin-bottom:13px">Privacy</h3>
+            <div style="display:flex;flex-direction:column;gap:13px">
+              <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:.87rem">Show my profile to landlords</span><input type="checkbox" checked style="accent-color:var(--gold);width:17px;height:17px"></div>
+              <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:.87rem">Allow AI to learn my preferences</span><input type="checkbox" checked style="accent-color:var(--gold);width:17px;height:17px"></div>
+            </div>
+            <button class="btn bp bbl" style="margin-top:16px" onclick="toast('Settings saved','ok')">Save Settings</button>
+            <button class="btn br bbl" style="margin-top:8px;font-size:.82rem" onclick="if(confirm('Delete your account? This cannot be undone.'))logout()">Delete Account</button>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ═══ LANDLORD DASHBOARD ═══ -->
+<div id="page-landlord-dashboard" class="page">
+  <button class="sb-tog" id="ll-tog" onclick="toggleSB('landlord')">&#9776;</button>
+  <div class="dash">
+    <div class="sidebar slide" id="ll-sb">
+      <div class="sb-brand">
+        <div class="sb-role">Landlord Portal</div>
+        <div class="sb-name" id="ll-sb-nm"></div>
+        <div style="margin-top:5px"><span class="badge bgold" style="font-size:.62rem">&#128272; Ghana Card Verified</span></div>
+      </div>
+      <div class="sb-sec">
+        <div class="sb-lnk on" onclick="llTab('home')"><span class="ic">&#128202;</span> Dashboard</div>
+        <div class="sb-lnk" onclick="llTab('listings')"><span class="ic">&#127968;</span> My Listings</div>
+        <div class="sb-lnk" onclick="llTab('add')"><span class="ic">&#10133;</span> Add Listing</div>
+        <div class="sb-lnk" onclick="llTab('bookings')"><span class="ic">&#128197;</span> Bookings</div>
+        <div class="sb-lnk" onclick="llTab('earnings')"><span class="ic">&#128176;</span> Earnings</div>
+        <div class="sb-lnk" onclick="llTab('messages')"><span class="ic">&#128172;</span> Messages</div>
+      </div>
+      <div class="sb-sec"><div class="sb-head">Settings</div>
+        <div class="sb-lnk" onclick="llTab('profile')"><span class="ic">&#9881;&#65039;</span> Profile</div>
+        <div class="sb-lnk" onclick="logout()"><span class="ic">&#128682;</span> Logout</div>
+      </div>
+    </div>
+    <div class="mc-area full" id="ll-main">
+      <!-- HOME -->
+      <div id="llt-home" class="tp on">
+        <h1 style="font-family:'Cormorant Garamond',serif;font-size:1.85rem;color:var(--navy);margin-bottom:3px">Landlord Dashboard</h1>
+        <p style="color:var(--muted);margin-bottom:20px;font-size:.89rem">Manage your properties, bookings and earnings</p>
+        <div class="g4" style="margin-bottom:22px">
+          <div class="stat"><div class="sv" id="ll-st-l">0</div><div class="sl">Active Listings</div><div class="sc up">&#8593; +2 this month</div></div>
+          <div class="stat" style="border-color:var(--emerald)"><div class="sv" id="ll-st-b">0</div><div class="sl">Total Bookings</div><div class="sc up">&#8593; +5 this week</div></div>
+          <div class="stat" style="border-color:var(--coral)"><div class="sv" id="ll-st-p">0</div><div class="sl">Pending Requests</div></div>
+          <div class="stat" style="border-color:#8B5CF6"><div class="sv" id="ll-st-e">GHS 0</div><div class="sl">Monthly Earnings</div><div class="sc up">&#8593; +12% vs last month</div></div>
+        </div>
+        <div class="g2">
+          <div class="card"><div class="cb"><h3 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--navy);margin-bottom:13px">Recent Bookings</h3><div id="ll-rec-bk"></div></div></div>
+          <div class="card"><div class="cb"><h3 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--navy);margin-bottom:13px">Listing Performance</h3><div id="ll-perf"></div></div></div>
+        </div>
+        <div style="margin-top:22px">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--navy);margin-bottom:13px">Quick Actions</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn bp" onclick="llTab('add')">&#10133; Add New Listing</button>
+            <button class="btn bn" onclick="llTab('bookings')">&#128197; Review Bookings</button>
+            <button class="btn bo" style="color:var(--navy)" onclick="llTab('earnings')">&#128176; View Earnings</button>
+          </div>
+        </div>
+      </div>
+      <!-- LISTINGS -->
+      <div id="llt-listings" class="tp">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.65rem;color:var(--navy)">My Listings</h2>
+          <button class="btn bp" onclick="llTab('add')">+ Add New Listing</button>
+        </div>
+        <div class="g3" id="ll-lgrid"></div>
+        <div id="ll-lempty" class="empty hidden"><div class="ei">&#127968;</div><h3>No Listings Yet</h3><p>Add your first property to start earning</p><button class="btn bp" style="margin-top:11px" onclick="llTab('add')">Add First Listing</button></div>
+      </div>
+      <!-- ADD LISTING -->
+      <div id="llt-add" class="tp">
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.65rem;color:var(--navy);margin-bottom:16px">Add New Listing</h2>
+        <div style="max-width:650px">
+          <div class="card" style="margin-bottom:16px"><div class="cb">
+            <h3 style="font-size:.94rem;color:var(--navy);margin-bottom:9px">&#128247; Photos &amp; Videos <span style="font-weight:400;color:var(--muted);font-size:.78rem">(Max 10 photos)</span></h3>
+            <div class="upzone" id="upzone" ondragover="event.preventDefault();this.classList.add('drag')" ondrop="handleDrop(event)" ondragleave="this.classList.remove('drag')" onclick="document.getElementById('li-imgs').click()">
+              <input type="file" id="li-imgs" multiple accept="image/*,video/*" onchange="handleImgs(this)">
+              <div style="font-size:2.1rem;margin-bottom:8px">&#128444;&#65039;</div>
+              <h4 style="font-size:.93rem;color:var(--navy);margin-bottom:3px">Drop photos here or tap to browse</h4>
+              <p style="font-size:.78rem;color:var(--muted)">JPG, PNG, MP4 &#183; High-quality photos get 3&#215; more enquiries</p>
+            </div>
+            <div class="prev-grid" id="li-prev"></div>
+          </div></div>
+          <div class="card" style="margin-bottom:16px"><div class="cb">
+            <h3 style="font-size:.94rem;color:var(--navy);margin-bottom:9px">&#128221; Property Details</h3>
+            <div class="fg_"><label class="fl">Listing Title *</label><input class="fi" id="ad-title" placeholder="e.g. Modern 2-Bedroom Apartment in East Legon, Accra"></div>
+            <div class="frow">
+              <div class="fg_"><label class="fl">Property Type *</label><select class="fi" id="ad-type"><option>Room</option><option>Apartment</option><option>Studio</option><option>Townhouse</option><option>Chamber &amp; Hall</option><option>Self-contained</option></select></div>
+              <div class="fg_"><label class="fl">Location *</label><select class="fi" id="ad-loc"><option>East Legon</option><option>Osu</option><option>Lapaz</option><option>Adenta</option><option>Kasoa</option><option>Madina</option><option>Accra Central</option><option>Tema</option><option>Kumasi</option><option>Takoradi</option><option>Tamale</option><option>Cape Coast</option><option>Airport Residential</option></select></div>
+            </div>
+            <div class="fg_"><label class="fl">Full Address *</label><input class="fi" id="ad-addr" placeholder="Street name, Area, City, Region"></div>
+            <div class="fg_"><label class="fl">Description *</label><textarea class="fi" id="ad-desc" rows="4" placeholder="Describe the property in detail — surroundings, nearby amenities, transport access, special features..."></textarea></div>
+          </div></div>
+          <div class="card" style="margin-bottom:16px"><div class="cb">
+            <h3 style="font-size:.94rem;color:var(--navy);margin-bottom:9px">&#128176; Pricing &amp; Terms</h3>
+            <div class="frow">
+              <div class="fg_"><label class="fl">Monthly Rent (GHS) *</label><input class="fi" id="ad-price" type="number" placeholder="e.g. 1500" min="0"></div>
+              <div class="fg_"><label class="fl">Advance Payment Required</label><select class="fi" id="ad-adv"><option>1 Month</option><option>2 Months</option><option>3 Months</option><option>6 Months</option><option>1 Year</option></select></div>
+            </div>
+            <div class="frow">
+              <div class="fg_"><label class="fl">Bedrooms</label><select class="fi" id="ad-beds"><option>Studio</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+              <div class="fg_"><label class="fl">Bathrooms</label><select class="fi" id="ad-baths"><option>1</option><option>2</option><option>3</option><option>4+</option></select></div>
+            </div>
+          </div></div>
+          <div class="card" style="margin-bottom:16px"><div class="cb">
+            <h3 style="font-size:.94rem;color:var(--navy);margin-bottom:9px">&#128719; Amenities &amp; Features</h3>
+            <div class="am-grid" id="am-grid"></div>
+          </div></div>
+          <div class="card" style="margin-bottom:20px"><div class="cb">
+            <h3 style="font-size:.94rem;color:var(--navy);margin-bottom:9px">&#128222; Contact Preference</h3>
+            <div class="fg_"><label class="fl">Best Contact Number</label><input class="fi" id="ad-contact" placeholder="+233 24 000 0000"></div>
+            <div class="fg_"><label class="fl">Preferred Method</label><select class="fi"><option>WhatsApp &amp; Call</option><option>Call Only</option><option>WhatsApp Only</option><option>Platform Messages Only</option></select></div>
+          </div></div>
+          <button class="btn bp bbl blg" onclick="submitListing()">&#128640; Publish Listing</button>
+        </div>
+      </div>
+      <!-- BOOKINGS -->
+      <div id="llt-bookings" class="tp">
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.65rem;color:var(--navy);margin-bottom:16px">Booking Requests</h2>
+        <div class="tabs">
+          <button class="tb on" onclick="llBkFilter('all',this)">All</button>
+          <button class="tb" onclick="llBkFilter('pending',this)">Pending</button>
+          <button class="tb" onclick="llBkFilter('confirmed',this)">Confirmed</button>
+          <button class="tb" onclick="llBkFilter('cancelled',this)">Cancelled</button>
+        </div>
+        <div id="ll-bklist"></div>
+      </div>
+      <!-- EARNINGS -->
+      <div id="llt-earnings" class="tp">
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.65rem;color:var(--navy);margin-bottom:16px">Earnings Overview</h2>
+        <div class="g3" style="margin-bottom:22px">
+          <div class="stat"><div class="sv" id="e-mo">GHS 0</div><div class="sl">This Month</div><div class="sc up">&#8593; +8% vs last month</div></div>
+          <div class="stat" style="border-color:var(--emerald)"><div class="sv">GHS 48,500</div><div class="sl">Total Earned</div></div>
+          <div class="stat" style="border-color:#8B5CF6"><div class="sv">GHS 6,400</div><div class="sl">Pending Payout</div></div>
+        </div>
+        <div class="card" style="margin-bottom:16px"><div class="cb"><h3 style="font-size:.94rem;color:var(--navy);margin-bottom:13px">Monthly Earnings &#8212; 2025</h3><div id="e-hist"></div></div></div>
+        <div class="card"><div class="cb">
+          <h3 style="font-size:.94rem;color:var(--navy);margin-bottom:13px">&#128179; Payout Settings</h3>
+          <div class="fg_"><label class="fl">Mobile Money Number</label><input class="fi" id="payout-num" placeholder="+233 24 000 0000"></div>
+          <div class="fg_"><label class="fl">Network</label><select class="fi"><option>MTN MoMo</option><option>Telecel Cash</option><option>AirtelTigo Money</option></select></div>
+          <button class="btn bp" onclick="toast('Payout settings saved &#10003;','ok')">Save Payout Details</button>
+        </div></div>
+      </div>
+      <!-- MESSAGES -->
+      <div id="llt-messages" class="tp">
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.65rem;color:var(--navy);margin-bottom:16px">Messages</h2>
+        <div class="card"><div class="cb" id="ll-msgs-ct"></div></div>
+      </div>
+      <!-- PROFILE -->
+      <div id="llt-profile" class="tp">
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.65rem;color:var(--navy);margin-bottom:16px">Landlord Profile</h2>
+        <div style="max-width:460px">
+          <div class="card"><div class="cb">
+            <div class="fg_"><label class="fl">Full Name</label><input class="fi" id="llp-name"></div>
+            <div class="fg_"><label class="fl">Email Address</label><input class="fi" id="llp-email" readonly style="background:#f9f9f9"></div>
+            <div class="fg_"><label class="fl">Phone Number</label><input class="fi" id="llp-phone"></div>
+            <div class="fg_"><label class="fl">Business / Company Name <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input class="fi" id="llp-biz" placeholder="e.g. Mensah Properties Ltd"></div>
+            <div class="fg_"><label class="fl">About You</label><textarea class="fi" id="llp-bio" rows="3" placeholder="Tell tenants about yourself as a landlord..."></textarea></div>
+            <div class="fg_"><label class="fl">Ghana Card Status</label><div class="badge bgreen" style="padding:8px 14px;font-size:.82rem">&#10003; Verified &#8212; Ghana Card on file</div></div>
+            <button class="btn bp bbl" onclick="saveLlProfile()">Save Changes</button>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODALS ═══ -->
+<!-- Rental Booking -->
+<div class="mo" id="bk-mo">
+  <div class="modal">
+    <div class="mh"><div class="mt_">&#128197; Book This Property</div><button class="mcl" onclick="closeMo('bk-mo')">&#10005;</button></div>
+    <div class="mb_">
+      <div id="bk-prop" style="background:var(--gold3);border-radius:9px;padding:13px;margin-bottom:16px"></div>
+      <div class="frow">
+        <div class="fg_"><label class="fl">Move-in Date *</label><input class="fi" id="bk-ci" type="date"></div>
+        <div class="fg_"><label class="fl">Duration</label><select class="fi" id="bk-dur" onchange="updateBkSum()"><option>1 Month</option><option>3 Months</option><option>6 Months</option><option>1 Year</option><option>2 Years</option></select></div>
+      </div>
+      <div class="fg_"><label class="fl">Message to Landlord</label><textarea class="fi" id="bk-msg" rows="2" placeholder="Introduce yourself. Mention your occupation, why you are moving, etc."></textarea></div>
+      <div class="fg_"><label class="fl">Your Phone Number</label><input class="fi" id="bk-ph" placeholder="+233 24 000 0000"></div>
+      <div id="bk-sum" style="background:var(--gold3);border-radius:8px;padding:11px;font-size:.83rem;color:var(--navy)"></div>
+    </div>
+    <div class="mf"><button class="btn bo" onclick="closeMo('bk-mo')">Cancel</button><button class="btn bp" onclick="confirmBk()">Submit Request &#128197;</button></div>
+  </div>
+</div>
+<!-- Hostel Booking + Paystack -->
+<div class="mo" id="hbk-mo">
+  <div class="modal">
+    <div class="mh"><div class="mt_" id="hbk-title">&#127979; Book Hostel</div><button class="mcl" onclick="closeMo('hbk-mo')">&#10005;</button></div>
+    <div class="mb_" id="hbk-body"></div>
+  </div>
+</div>
+<!-- Image Viewer -->
+<div class="mo" id="img-mo" onclick="closeMo('img-mo')">
+  <div style="max-width:90vw;position:relative;text-align:center" onclick="event.stopPropagation()">
+    <div id="img-mo-ct" style="font-size:8rem;padding:40px;background:var(--navy2);border-radius:var(--r2)"></div>
+    <button class="mcl" style="position:absolute;top:-12px;right:-12px;background:var(--navy);color:#fff;width:34px;height:34px;font-size:1rem" onclick="closeMo('img-mo')">&#10005;</button>
+  </div>
+</div>
+<!-- Delete Confirm -->
+<div class="mo" id="del-mo">
+  <div class="modal" style="max-width:375px">
+    <div class="mh"><div class="mt_">Delete Listing</div><button class="mcl" onclick="closeMo('del-mo')">&#10005;</button></div>
+    <div class="mb_"><p style="color:var(--muted)">Delete <strong id="del-nm"></strong>? This action cannot be undone.</p></div>
+    <div class="mf"><button class="btn bo" onclick="closeMo('del-mo')">Cancel</button><button class="btn br" onclick="confirmDel()">Delete Listing</button></div>
+  </div>
+</div>
+
+<!-- FAB -->
+<button class="fab hidden" id="the-fab" onclick="openFab()" title="AI Chat">&#129302;</button>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   DATA — ALL GHANAIAN UNIVERSITIES
+═══════════════════════════════════════════════════════ */
+const UNIS=[
+  {id:'ug',name:'University of Ghana',abbr:'UG',type:'public',loc:'Legon, Accra',region:'Greater Accra',emoji:'🦁',color:'#006B3F',nh:5,founded:1948,students:'40,000+',desc:'Premier public research university in Ghana. Located on the lush Legon Hill campus in Accra with a rich academic heritage.',addr:'University of Ghana, Legon, Accra, Ghana',web:'https://www.ug.edu.gh'},
+  {id:'knust',name:'Kwame Nkrumah University of Science & Technology',abbr:'KNUST',type:'public',loc:'Kumasi',region:'Ashanti',emoji:'⚙️',color:'#003087',nh:6,founded:1952,students:'65,000+',desc:"Ghana's leading science and technology university in the garden city of Kumasi. Renowned for engineering, science and medicine.",addr:'KNUST, Kumasi, Ashanti Region, Ghana',web:'https://www.knust.edu.gh'},
+  {id:'ucc',name:'University of Cape Coast',abbr:'UCC',type:'public',loc:'Cape Coast',region:'Central',emoji:'🌊',color:'#1B2A6B',nh:4,founded:1962,students:'25,000+',desc:'Beautiful coastal university known for education, social sciences and arts. Adjacent to the historic Cape Coast Castle.',addr:'University of Cape Coast, Cape Coast, Ghana',web:'https://www.ucc.edu.gh'},
+  {id:'uds',name:'University for Development Studies',abbr:'UDS',type:'public',loc:'Tamale',region:'Northern',emoji:'🌻',color:'#92400E',nh:3,founded:1992,students:'20,000+',desc:'Development-oriented university with campuses in Tamale, Wa, and Navrongo, serving the three northern regions.',addr:'UDS, Tamale, Northern Region, Ghana',web:'https://www.uds.edu.gh'},
+  {id:'uew',name:'University of Education, Winneba',abbr:'UEW',type:'public',loc:'Winneba',region:'Central',emoji:'✏️',color:'#7C0E0E',nh:3,founded:1992,students:'30,000+',desc:"Ghana's flagship teacher education university with campuses in Winneba, Kumasi, and Mampong-Ashanti.",addr:'UEW Main Campus, Winneba, Central Region, Ghana',web:'https://www.uew.edu.gh'},
+  {id:'umat',name:'University of Mines and Technology',abbr:'UMaT',type:'public',loc:'Tarkwa',region:'Western',emoji:'⛏️',color:'#D97706',nh:3,founded:2004,students:'5,000+',desc:"Specialised mining, engineering and technology university in Ghana's gold mining belt.",addr:'UMaT, Tarkwa, Western Region, Ghana',web:'https://www.umat.edu.gh'},
+  {id:'uhas',name:'University of Health and Allied Sciences',abbr:'UHAS',type:'public',loc:'Ho',region:'Volta',emoji:'🏥',color:'#0E7490',nh:2,founded:2012,students:'4,000+',desc:"Health sciences university in Ho training Ghana's next generation of healthcare professionals.",addr:'UHAS, Ho, Volta Region, Ghana',web:'https://www.uhas.edu.gh'},
+  {id:'ubids',name:'SD Dombo University of Business & Integrated Development Studies',abbr:'UBIDS',type:'public',loc:'Wa',region:'Upper West',emoji:'📈',color:'#6D28D9',nh:2,founded:2020,students:'3,000+',desc:'Business and integrated development studies university in Wa, serving the Upper West Region.',addr:'UBIDS, Wa, Upper West Region, Ghana'},
+  {id:'uesd',name:'University of Environment & Sustainable Development',abbr:'UESD',type:'public',loc:'Somanya',region:'Eastern',emoji:'🌿',color:'#15803D',nh:2,founded:2020,students:'2,500+',desc:'Newest public university focused on environmental science and sustainable development in Somanya.',addr:'UESD, Somanya, Eastern Region, Ghana'},
+  {id:'cktutas',name:'C.K. Tedam University of Technology & Applied Sciences',abbr:'CKT-UTAS',type:'public',loc:'Navrongo',region:'Upper East',emoji:'🔬',color:'#1E3A8A',nh:2,founded:2021,students:'2,000+',desc:'Technology and applied sciences university in Navrongo serving the Upper East Region.',addr:'CKT-UTAS, Navrongo, Upper East Region, Ghana'},
+  {id:'aamusted',name:'Akenten Appiah-Menka University of Skills Training & Entrepreneurial Development',abbr:'AAMUSTED',type:'public',loc:'Kumasi / Mampong',region:'Ashanti',emoji:'🛠️',color:'#DC2626',nh:2,founded:2020,students:'5,000+',desc:'Skills training and entrepreneurial development university with campuses in Kumasi and Mampong.',addr:'AAMUSTED, Kumasi, Ashanti Region, Ghana'},
+  {id:'atu',name:'Accra Technical University',abbr:'ATU',type:'technical',loc:'Accra',region:'Greater Accra',emoji:'🔧',color:'#1D4ED8',nh:3,founded:1949,students:'12,000+',desc:"One of Ghana's oldest technical institutions in central Accra. Applied arts, business and technology.",addr:'Accra Technical University, Barnes Road, Accra',web:'https://atu.edu.gh'},
+  {id:'kstu',name:'Kumasi Technical University',abbr:'KsTU',type:'technical',loc:'Kumasi',region:'Ashanti',emoji:'⚙️',color:'#EA580C',nh:3,founded:1954,students:'14,000+',desc:'Technical university in Kumasi with strong engineering and technology programs.',addr:'Kumasi Technical University, Kumasi, Ghana'},
+  {id:'ttu',name:'Takoradi Technical University',abbr:'TTU',type:'technical',loc:'Takoradi',region:'Western',emoji:'🛳️',color:'#1E40AF',nh:2,founded:1955,students:'10,000+',desc:"Technical university in Ghana's oil city offering engineering and petroleum programs.",addr:'Takoradi Technical University, Takoradi, Ghana'},
+  {id:'cctu',name:'Cape Coast Technical University',abbr:'CCTU',type:'technical',loc:'Cape Coast',region:'Central',emoji:'⚓',color:'#0891B2',nh:2,founded:1954,students:'8,000+',desc:'Technical university in Cape Coast offering applied sciences and technology.',addr:'Cape Coast Technical University, Cape Coast, Ghana'},
+  {id:'btu',name:'Bolgatanga Technical University',abbr:'BTU',type:'technical',loc:'Bolgatanga',region:'Upper East',emoji:'🏺',color:'#92400E',nh:2,founded:1981,students:'5,000+',desc:'Technical university serving the Upper East and Upper West Regions.',addr:'Bolgatanga Technical University, Bolgatanga, Ghana'},
+  {id:'htu',name:'Ho Technical University',abbr:'HTU',type:'technical',loc:'Ho',region:'Volta',emoji:'🌄',color:'#16A34A',nh:2,founded:1968,students:'6,000+',desc:'Technical university in Ho, Volta Region offering polytechnic-level education.',addr:'Ho Technical University, Ho, Volta Region, Ghana'},
+  {id:'ktu',name:'Koforidua Technical University',abbr:'KTU',type:'technical',loc:'Koforidua',region:'Eastern',emoji:'🔗',color:'#7E22CE',nh:2,founded:1960,students:'7,000+',desc:'Technical university in Koforidua serving the Eastern Region.',addr:'Koforidua Technical University, Koforidua, Ghana'},
+  {id:'stu',name:'Sunyani Technical University',abbr:'STU',type:'technical',loc:'Sunyani',region:'Bono',emoji:'🌴',color:'#2563EB',nh:1,founded:1973,students:'4,500+',desc:'Technical university in Sunyani, Bono Region.',addr:'Sunyani Technical University, Sunyani, Bono Region, Ghana'},
+  {id:'watu',name:'Wa Technical University',abbr:'WaTU',type:'technical',loc:'Wa',region:'Upper West',emoji:'🌅',color:'#B91C1C',nh:1,founded:1981,students:'3,500+',desc:'Technical university in Wa serving the Upper West Region.',addr:'Wa Technical University, Wa, Upper West Region, Ghana'},
+  {id:'tatu',name:'Tamale Technical University',abbr:'TaTU',type:'technical',loc:'Tamale',region:'Northern',emoji:'🌾',color:'#D97706',nh:2,founded:1956,students:'8,000+',desc:'Technical university in Tamale, Northern Region.',addr:'Tamale Technical University, Tamale, Northern Region, Ghana'},
+  {id:'bagace',name:'Bagabaga College of Education',abbr:'BagaCE',type:'technical',loc:'Tamale',region:'Northern',emoji:'📚',color:'#0369A1',nh:1,founded:1953,students:'2,000+',desc:'Teacher education college in Tamale specialising in primary and JHS teacher training.',addr:'Bagabaga College of Education, Tamale, Ghana'},
+  {id:'ashesi',name:'Ashesi University',abbr:'Ashesi',type:'private',loc:'Berekuso',region:'Eastern',emoji:'💡',color:'#1E3A8A',nh:2,founded:2002,students:'1,500+',desc:'Liberal arts university renowned for ethical leadership and innovation. Scenic hilltop campus in Berekuso.',addr:'1 University Avenue, Berekuso, Eastern Region, Ghana',web:'https://www.ashesi.edu.gh'},
+  {id:'central',name:'Central University',abbr:'CU',type:'private',loc:'Miotso, Accra',region:'Greater Accra',emoji:'✝️',color:'#DC2626',nh:2,founded:1988,students:'5,000+',desc:'Christian university in Miotso offering business, social sciences, law and theology.',addr:'Central University, Miotso, Greater Accra, Ghana'},
+  {id:'vvu',name:'Valley View University',abbr:'VVU',type:'private',loc:'Oyibi, Accra',region:'Greater Accra',emoji:'⛰️',color:'#1D4ED8',nh:2,founded:1979,students:'8,000+',desc:'Seventh-day Adventist university in Oyibi with peaceful campus and strong health sciences.',addr:'Valley View University, Oyibi, Accra, Ghana'},
+  {id:'gimpa',name:'Ghana Institute of Management & Public Administration',abbr:'GIMPA',type:'private',loc:'Greenhill, Accra',region:'Greater Accra',emoji:'🎯',color:'#0F172A',nh:3,founded:1961,students:'10,000+',desc:"Ghana's premier management and public administration school. Preferred by executives and civil servants.",addr:'GIMPA, Greenhill, Achimota, Accra, Ghana',web:'https://www.gimpa.edu.gh'},
+  {id:'methodist',name:'Methodist University Ghana',abbr:'MUG',type:'private',loc:'Dansoman, Accra',region:'Greater Accra',emoji:'🕊️',color:'#15803D',nh:2,founded:2000,students:'4,000+',desc:'Methodist-affiliated university in Dansoman offering arts, sciences and business.',addr:'Methodist University, Dansoman, Accra, Ghana'},
+  {id:'regent',name:'Regent University College of Science & Technology',abbr:'RUST',type:'private',loc:'East Legon, Accra',region:'Greater Accra',emoji:'👑',color:'#B45309',nh:2,founded:2003,students:'3,500+',desc:'Christian university in East Legon offering science, technology and business.',addr:'Regent University College, East Legon, Accra, Ghana'},
+  {id:'wisconsin',name:'Wisconsin International University College',abbr:'WIUC',type:'private',loc:'Accra',region:'Greater Accra',emoji:'🌐',color:'#1D4ED8',nh:2,founded:2002,students:'3,000+',desc:'International university with USA and Europe partnerships. Business and IT focused.',addr:'Wisconsin International University, Adabraka, Accra, Ghana'},
+  {id:'pentecost',name:'Pentecost University',abbr:'PU',type:'private',loc:'Sowutuom, Accra',region:'Greater Accra',emoji:'🔥',color:'#7F1D1D',nh:2,founded:2003,students:'5,000+',desc:'Church of Pentecost university in Sowutuom offering business, social sciences and theology.',addr:'Pentecost University, Sowutuom, Accra, Ghana'},
+  {id:'presb',name:'Presbyterian University College Ghana',abbr:'PUCG',type:'private',loc:'Abetifi',region:'Eastern',emoji:'⛪',color:'#1E3A8A',nh:2,founded:2003,students:'4,000+',desc:'Presbyterian university in Abetifi, Eastern Region offering education, arts and development.',addr:'Presbyterian University College, Abetifi, Kwahu, Eastern Region, Ghana'},
+  {id:'catholic',name:'Catholic University College of Ghana',abbr:'CUCG',type:'private',loc:'Fiapre, Sunyani',region:'Bono',emoji:'⛪',color:'#1E40AF',nh:2,founded:2003,students:'3,000+',desc:'Catholic university in Fiapre, Sunyani providing quality liberal arts education.',addr:'Catholic University College, Fiapre, Sunyani, Bono Region, Ghana'},
+  {id:'dominion',name:'Dominion University College',abbr:'DUC',type:'private',loc:'Accra',region:'Greater Accra',emoji:'🏛',color:'#6D28D9',nh:1,founded:2004,students:'2,500+',desc:'Private university in Accra offering business administration and information technology.',addr:'Dominion University College, Accra, Ghana'},
+  {id:'gbuc',name:'Ghana Baptist University College',abbr:'GBUC',type:'private',loc:'Sunyani',region:'Bono',emoji:'✝️',color:'#C2410C',nh:1,founded:2005,students:'2,000+',desc:'Baptist-affiliated university in Sunyani offering theology, education and social sciences.',addr:'Ghana Baptist University College, Sunyani, Bono Region, Ghana'},
+  {id:'lancaster',name:'Lancaster University Ghana',abbr:'LUG',type:'private',loc:'Airport City, Accra',region:'Greater Accra',emoji:'🇬🇧',color:'#DC2626',nh:2,founded:2013,students:'1,200+',desc:'Accredited Ghanaian campus of Lancaster University UK. UK-equivalent degrees in Africa.',addr:'Lancaster University Ghana, Airport City, Accra, Ghana'},
+  {id:'aucc',name:'African University College of Communications',abbr:'AUCC',type:'private',loc:'Adabraka, Accra',region:'Greater Accra',emoji:'📡',color:'#0369A1',nh:1,founded:2006,students:'1,800+',desc:'Media, communications and creative arts university in Adabraka, Accra.',addr:'AUCC, Adabraka, Accra, Ghana'},
+  {id:'panaf',name:'Pan-African Christian University College',abbr:'PACUC',type:'private',loc:'Kasoa',region:'Greater Accra',emoji:'🌍',color:'#166534',nh:1,founded:2009,students:'1,500+',desc:'Pan-African Christian university in Kasoa offering education, theology and development.',addr:'PACUC, Kasoa, Greater Accra, Ghana'},
+];
+
+const HOSTEL_DATA={
+  ug:[
+    {id:'ug-h1',name:'Legon Hall Annexe (International Hostel)',dist:'5 min walk',price:3200,type:'Single Room',gender:'Mixed',avail:45,amens:['WiFi','Security','Generator','Water','AC','DSTV'],desc:'Premium on-campus hostel at the heart of UG Legon. 24/7 security, fast WiFi, air-conditioned rooms.',emoji:'🏢',rating:4.8,rev:42,color:'#006B3F'},
+    {id:'ug-h2',name:'Volta Hall Annexe',dist:'3 min walk',price:2200,type:'Double Room',gender:'Female Only',avail:20,amens:['WiFi','Security','Water','Kitchen','Laundry'],desc:'Quiet female-only hostel in a serene study environment, very close to main campus buildings.',emoji:'🏠',rating:4.5,rev:28,color:'#1B5E20'},
+    {id:'ug-h3',name:'Commonwealth Hall Annexe',dist:'7 min walk',price:1800,type:'Triple Room',gender:'Male Only',avail:80,amens:['Security','Water','Kitchen','Fan'],desc:'The legendary Commonwealth Hall — affordable triple rooms with real campus spirit.',emoji:'🏘',rating:4.2,rev:35,color:'#37474F'},
+    {id:'ug-h4',name:'East Legon Premium Suites',dist:'10 min drive',price:4800,type:'Executive Room',gender:'Mixed',avail:12,amens:['WiFi','AC','Security','CCTV','Generator','Kitchen','Parking','Gym','Swimming Pool'],desc:'Off-campus luxury suites for discerning students and postgraduates.',emoji:'🏰',rating:4.9,rev:18,color:'#1A237E'},
+    {id:'ug-h5',name:'Brokponon Student Village',dist:'4 min walk',price:2600,type:'Single Room',gender:'Mixed',avail:30,amens:['WiFi','Security','Water','Generator','Fan'],desc:'Well-managed student village within easy reach of all UG faculties.',emoji:'🛖',rating:4.4,rev:22,color:'#4E342E'},
+  ],
+  knust:[
+    {id:'kn-h1',name:'KNUST Pent City (Anokye Hall)',dist:'5 min walk',price:3000,type:'Single Room',gender:'Mixed',avail:60,amens:['WiFi','Security','Generator','Water','Kitchen','Tiled Floors'],desc:'Most popular hostel on KNUST campus. Lively community, great facilities.',emoji:'🏢',rating:4.6,rev:89,color:'#003087'},
+    {id:'kn-h2',name:'Unity Hall Annexe',dist:'2 min walk',price:1900,type:'Double Room',gender:'Male Only',avail:40,amens:['Security','Water','Kitchen','Fan'],desc:'Budget-friendly double rooms close to engineering and science faculties.',emoji:'🏠',rating:4.3,rev:44,color:'#1A237E'},
+    {id:'kn-h3',name:'Queens Hall Annexe',dist:'3 min walk',price:2100,type:'Double Room',gender:'Female Only',avail:35,amens:['WiFi','Security','Water','Kitchen','Laundry'],desc:'Safe female-only hostel near Queens Hall. Good management and reliable water.',emoji:'👑',rating:4.5,rev:37,color:'#880E4F'},
+    {id:'kn-h4',name:'Ayeduase Executive Suites',dist:'8 min drive',price:5200,type:'Executive Room',gender:'Mixed',avail:15,amens:['WiFi','AC','Security','CCTV','Generator','Kitchen','Parking','Gym'],desc:'Premium off-campus suites in Ayeduase for top-tier students.',emoji:'🏰',rating:4.8,rev:21,color:'#1B5E20'},
+    {id:'kn-h5',name:'Katanga Hostel',dist:'6 min walk',price:1500,type:'Triple Room',gender:'Male Only',avail:90,amens:['Security','Water','Kitchen'],desc:"The legendary Katanga — budget triple rooms with unbeatable KNUST spirit.",emoji:'🛖',rating:4.1,rev:61,color:'#BF360C'},
+    {id:'kn-h6',name:'KNUST Graduate Residences',dist:'5 min walk',price:3800,type:'Single Room',gender:'Mixed',avail:20,amens:['WiFi','AC','Security','Water','Generator'],desc:'Purpose-built for postgraduate students. Quiet study environment.',emoji:'🎓',rating:4.7,rev:16,color:'#4A148C'},
+  ],
+  ucc:[
+    {id:'ucc-h1',name:'Valco Trust Hostel',dist:'3 min walk',price:2400,type:'Single Room',gender:'Mixed',avail:40,amens:['WiFi','Security','Generator','Water'],desc:'Comfortable single rooms with Atlantic Ocean views. Clean and secure.',emoji:'🌊',rating:4.5,rev:31,color:'#1B2A6B'},
+    {id:'ucc-h2',name:'Atlantic View Executive Hostel',dist:'5 min walk',price:3200,type:'Executive Room',gender:'Mixed',avail:18,amens:['WiFi','AC','Security','Generator','Kitchen','DSTV'],desc:'Modern executive hostel with stunning sea views — top pick for UCC postgraduates.',emoji:'🏢',rating:4.7,rev:24,color:'#01579B'},
+    {id:'ucc-h3',name:'Oguaa Student Complex',dist:'2 min walk',price:1700,type:'Double Room',gender:'Mixed',avail:65,amens:['Security','Water','Kitchen','Fan'],desc:'Affordable double rooms within the UCC campus. Popular with first years.',emoji:'🏠',rating:4.2,rev:48,color:'#1B2A6B'},
+    {id:'ucc-h4',name:'Cape Coast Premium Suites',dist:'10 min drive',price:4200,type:'Executive Room',gender:'Mixed',avail:8,amens:['WiFi','AC','Security','CCTV','Generator','Parking','Kitchen'],desc:'Off-campus luxury suites for working students and postgraduates.',emoji:'🏰',rating:4.8,rev:12,color:'#004D40'},
+  ],
+  atu:[
+    {id:'atu-h1',name:'Accra Tech Student Hostel',dist:'8 min walk',price:2800,type:'Single Room',gender:'Mixed',avail:25,amens:['WiFi','Security','Generator','Water','AC'],desc:'Modern hostel for ATU students in central Accra. AC rooms and fast WiFi.',emoji:'🏢',rating:4.5,rev:22,color:'#1D4ED8'},
+    {id:'atu-h2',name:'Adabraka Student Housing',dist:'10 min walk',price:2200,type:'Double Room',gender:'Mixed',avail:18,amens:['WiFi','Security','Generator','Water'],desc:'Affordable housing near ATU campus. Secure and convenient.',emoji:'🏠',rating:4.3,rev:16,color:'#1E40AF'},
+    {id:'atu-h3',name:'Tech City Budget Hostel',dist:'12 min walk',price:1600,type:'Triple Room',gender:'Mixed',avail:40,amens:['Security','Water','Fan'],desc:'Budget triple rooms for cost-conscious ATU students.',emoji:'🏘',rating:4.0,rev:20,color:'#374151'},
+  ],
+  ashesi:[
+    {id:'ash-h1',name:'Berekuso Campus Residences',dist:'2 min walk',price:6500,type:'Single Room',gender:'Mixed',avail:15,amens:['WiFi','AC','Security','CCTV','Generator','Kitchen','Gym','Swimming Pool'],desc:'Premium on-campus residence at Ashesi. Modern facilities with stunning hilltop views.',emoji:'🏔',rating:4.9,rev:28,color:'#1E3A8A'},
+    {id:'ash-h2',name:'Hillside Student Hostel',dist:'5 min walk',price:4800,type:'Double Room',gender:'Mixed',avail:12,amens:['WiFi','Security','Generator','Kitchen','AC'],desc:'Scenic double rooms near Ashesi campus in Berekuso.',emoji:'⛰️',rating:4.7,rev:20,color:'#374151'},
+  ],
+  gimpa:[
+    {id:'gim-h1',name:'GIMPA Executive Residences',dist:'2 min walk',price:7200,type:'Executive Room',gender:'Mixed',avail:10,amens:['WiFi','AC','Security','CCTV','Generator','Kitchen','Parking','Gym'],desc:'Premium on-campus executive accommodation for GIMPA MBA programs.',emoji:'🏰',rating:4.9,rev:15,color:'#0F172A'},
+    {id:'gim-h2',name:'Greenhill Student Hostel',dist:'5 min walk',price:4500,type:'Single Room',gender:'Mixed',avail:18,amens:['WiFi','AC','Security','Generator','Water'],desc:'Comfortable single rooms close to GIMPA campus.',emoji:'🏢',rating:4.6,rev:22,color:'#1E293B'},
+    {id:'gim-h3',name:'Achimota Budget Hostel',dist:'10 min drive',price:3000,type:'Double Room',gender:'Mixed',avail:30,amens:['WiFi','Security','Generator','Water'],desc:'Budget-conscious option near GIMPA for part-time students.',emoji:'🏠',rating:4.3,rev:18,color:'#334155'},
+  ],
+  lancaster:[
+    {id:'lan-h1',name:'Airport City Executive Suites',dist:'5 min walk',price:8500,type:'Executive Room',gender:'Mixed',avail:8,amens:['WiFi','AC','Security','CCTV','Generator','Kitchen','Parking','Gym','Swimming Pool'],desc:'Luxury suites near Lancaster Ghana. International standard for international students.',emoji:'🏰',rating:4.9,rev:10,color:'#DC2626'},
+    {id:'lan-h2',name:'Accra International Student Housing',dist:'10 min drive',price:5500,type:'Single Room',gender:'Mixed',avail:14,amens:['WiFi','AC','Security','Generator','Kitchen'],desc:'International-standard accommodation for Lancaster Ghana students.',emoji:'🏢',rating:4.7,rev:12,color:'#1E3A8A'},
+  ],
+};
+function getHostels(uid){
+  if(HOSTEL_DATA[uid]) return HOSTEL_DATA[uid];
+  const u=UNIS.find(x=>x.id===uid);if(!u) return [];
+  const base=u.type==='private'?4200:u.type==='technical'?1900:2100;
+  return [
+    {id:`${uid}-h1`,name:`${u.abbr} Main Campus Hostel`,dist:'5 min walk',price:base,type:'Single Room',gender:'Mixed',avail:25,amens:['Security','Water','Generator','Fan'],desc:`On-campus hostel at ${u.name}. Secure and convenient.`,emoji:'🏠',rating:4.2,rev:15,color:u.color},
+    {id:`${uid}-h2`,name:`${u.abbr} Student Village`,dist:'8 min walk',price:Math.round(base*1.35),type:'Single Room',gender:'Mixed',avail:18,amens:['WiFi','Security','Water','Generator'],desc:`Modern student village near ${u.abbr} campus. Good WiFi and security.`,emoji:'🏢',rating:4.4,rev:10,color:u.color},
+  ];
+}
+
+const INIT_LISTINGS=[
+  {id:'l001',title:'Elegant 2-Bed Apartment, East Legon',type:'Apartment',loc:'East Legon',addr:'A&C Mall Rd, East Legon, Accra',price:3200,beds:'2',baths:'2',desc:'Fully-furnished 2-bedroom apartment in the heart of East Legon. Gated community, 24/7 security, generator backup.',amens:['WiFi','Parking','Security','CCTV','Generator','Furnished','AC','Kitchen'],landlord:'Kofi Mensah',imgs:['🏡'],adv:'3 Months',verified:true,avail:true,rating:4.8,rev:12},
+  {id:'l002',title:'Self-Contained Room, Lapaz',type:'Self-contained',loc:'Lapaz',addr:'Near Lapaz Junction, Accra',price:850,beds:'1',baths:'1',desc:'Nice self-contained room with private bathroom and kitchen space. Water and electricity inclusive.',amens:['Water Supply','Fan','Kitchen','Security'],landlord:'Ama Boateng',imgs:['🏠'],adv:'2 Months',verified:true,avail:true,rating:4.3,rev:7},
+  {id:'l003',title:'Modern Studio, Osu Oxford Street',type:'Studio',loc:'Osu',addr:'Oxford St, Osu, Accra',price:2100,beds:'Studio',baths:'1',desc:'Compact modern studio in the heart of Osu. Walk to restaurants, bars and nightlife.',amens:['WiFi','CCTV','Generator','AC','Furnished','Gated'],landlord:'Kwame Asante',imgs:['🏢'],adv:'3 Months',verified:true,avail:true,rating:4.6,rev:9},
+  {id:'l004',title:'Spacious 3-Bed House, Adenta',type:'Townhouse',loc:'Adenta',addr:'Adenta Frafraha Rd, Accra',price:4500,beds:'3',baths:'3',desc:'Spacious 3-bedroom house with large compound. Ideal for families. Near good schools and markets.',amens:['Parking','Security','Generator','Water Supply','Kitchen','Borehole','Gated'],landlord:'Yaw Darko',imgs:['🏘'],adv:'6 Months',verified:true,avail:true,rating:4.5,rev:5},
+  {id:'l005',title:'Chamber & Hall, Kasoa',type:'Chamber & Hall',loc:'Kasoa',addr:'Kasoa New Market Area',price:600,beds:'1',baths:'1',desc:'Decent chamber and hall. Very affordable. Close to transport links and market.',amens:['Fan','Security','Water Supply'],landlord:'Abena Asare',imgs:['🛖'],adv:'2 Months',verified:true,avail:true,rating:4.0,rev:3},
+  {id:'l006',title:'Executive 4-Bed, Airport Residential',type:'Apartment',loc:'Airport Residential',addr:'14 Nortei Ababio St, Airport Residential',price:8500,beds:'4',baths:'4',desc:'Luxury executive apartment. High-end finishes, smart home features, private terrace. Near embassies.',amens:['WiFi','Parking','Security','CCTV','Generator','Furnished','AC','Kitchen','Gym','Swimming Pool','DSTV'],landlord:'Charles Opoku',imgs:['🏰'],adv:'6 Months',verified:true,avail:true,rating:4.9,rev:18},
+  {id:'l007',title:'2-Bed Apartment, Tema Community 25',type:'Apartment',loc:'Tema',addr:'Community 25, Tema, Greater Accra',price:2800,beds:'2',baths:'2',desc:'Clean 2-bedroom apartment in Tema. Generator, borehole water. Near port and industrial area.',amens:['Security','Generator','Water Supply','Kitchen','Parking'],landlord:'Emmanuel Tetteh',imgs:['🏠'],adv:'3 Months',verified:true,avail:true,rating:4.4,rev:8},
+  {id:'l008',title:'Single Room, Madina Zongo Junction',type:'Room',loc:'Madina',addr:'Zongo Junction, Madina, Accra',price:450,beds:'1',baths:'1',desc:'Basic single room in a well-managed compound. Water inclusive. Close to Madina market.',amens:['Water Supply','Fan','Security'],landlord:'Fatima Al-Hassan',imgs:['🛏'],adv:'1 Month',verified:true,avail:true,rating:3.9,rev:5},
+];
+const AMENS_LIST=['WiFi','Parking','Security','CCTV','Generator','Water Supply','Furnished','AC','Fan','Kitchen','Gas Cooker','Fridge','Washing Machine','Smart TV','DSTV','Gated','Solar','Borehole','Tiled Floors','Store Room','Veranda','Boys Quarters','Swimming Pool','Gym'];
+
+/* ═══ STATE ═══ */
+let S={user:null,role:null,page:'landing',prev:null,listings:[],bookings:[],hostelBks:[],saved:[],newImgs:[],selAmens:[],delTgt:null,curListing:null,curHostel:null,curUni:null,chatHistory:[],uniCat:'all',llBkFl:'all',uBkFl:'all',pSU:null,ghcF:false,ghcB:false,ghcSelfie:false,pBkData:null};
+function loadS(){try{const d=JSON.parse(localStorage.getItem('nestgh4')||'{}');if(d.user)S.user=d.user;if(d.role)S.role=d.role;if(d.listings&&d.listings.length)S.listings=d.listings;if(d.bookings)S.bookings=d.bookings;if(d.hostelBks)S.hostelBks=d.hostelBks;if(d.saved)S.saved=d.saved;if(d.chatHistory)S.chatHistory=d.chatHistory;}catch(e){}if(!S.listings.length)S.listings=[...INIT_LISTINGS];}
+function saveS(){try{localStorage.setItem('nestgh4',JSON.stringify({user:S.user,role:S.role,listings:S.listings,bookings:S.bookings,hostelBks:S.hostelBks,saved:S.saved,chatHistory:S.chatHistory}));}catch(e){}}
+
+document.addEventListener('DOMContentLoaded',()=>{loadS();renderLandListings();renderLandUnis();populateUniDrop();initAmens();syncNav();go('landing');});
+
+function populateUniDrop(){const sel=document.getElementById('sh-uni');UNIS.forEach(u=>sel.insertAdjacentHTML('beforeend',`<option value="${u.id}">${u.abbr} — ${u.name.slice(0,36)}</option>`));}
+
+/* ═══ NAVIGATION ═══ */
+function go(p){S.prev=S.page;S.page=p;document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));const el=document.getElementById('page-'+p);if(el)el.classList.add('active');if(p==='browse')renderBrowse();if(p==='universities')initUnisPage();if(p==='user-dashboard')initUDash();if(p==='landlord-dashboard')initLLDash();if(p==='landlord-signup')resetLsSignup();const fab=document.getElementById('the-fab');if(['browse','listing','uni-detail','hostel-detail'].includes(p)&&S.role==='user')fab.classList.remove('hidden');else fab.classList.add('hidden');window.scrollTo(0,0);document.getElementById('navlinks').classList.remove('open');}
+function goBack(){if(S.prev)go(S.prev);else go('landing');}
+function setMode(m,btn){document.querySelectorAll('.hero-mode').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.getElementById('sb-rent').style.display=m==='rent'?'grid':'none';document.getElementById('sb-hostel').style.display=m==='hostel'?'grid':'none';}
+function doSearch(){go('browse');setTimeout(renderBrowse,80);}
+
+/* ═══ AUTH ═══ */
+function syncNav(){const g=document.getElementById('nv-guest'),u=document.getElementById('nv-user'),l=document.getElementById('nv-landlord');g.style.display=S.user?'none':'flex';u.style.display=S.role==='user'?'flex':'none';l.style.display=S.role==='landlord'?'flex':'none';if(S.user&&S.role==='user'){document.getElementById('nv-uname').textContent=S.user.name.split(' ')[0];document.getElementById('nv-uav').textContent=S.user.name.charAt(0).toUpperCase();}}
+function gv(id){return document.getElementById(id)?.value?.trim()||'';}
+function userSignup(){const fn=gv('us-fn'),ln=gv('us-ln'),em=gv('us-em'),ph=gv('us-ph'),pw=gv('us-pw'),cp=gv('us-cp');if(!fn||!ln||!em||!ph||!pw||!cp){toast('Please fill in all fields','err');return;}if(pw!==cp){toast('Passwords do not match','err');return;}if(pw.length<8){toast('Password must be at least 8 characters','err');return;}S.user={name:`${fn} ${ln}`,email:em,phone:ph};S.role='user';saveS();syncNav();toast(`Welcome, ${fn}! 🎉`,'ok');go('user-dashboard');}
+function userLogin(){const em=gv('ul-em'),pw=gv('ul-pw');if(!em||!pw){toast('Enter email and password','err');return;}S.user={name:'Demo Tenant',email:em,phone:'+233200000000'};S.role='user';saveS();syncNav();toast('Welcome back! 👋','ok');go('user-dashboard');}
+function landlordLogin(){const em=gv('ll-em'),pw=gv('ll-pw');if(!em||!pw){toast('Enter email and password','err');return;}S.user={name:'Demo Landlord',email:em,phone:'+233244000000',verified:true};S.role='landlord';saveS();syncNav();toast('Welcome back, Landlord! 🏢','ok');go('landlord-dashboard');}
+function demoLogin(t){if(t==='user'){S.user={name:'Kwame Asante',email:'kwame@demo.com',phone:'+233244000001'};S.role='user';}else{S.user={name:'Kofi Mensah',email:'kofi@demo.com',phone:'+233244000002',verified:true,biz:'Mensah Properties Ltd'};S.role='landlord';}saveS();syncNav();toast('Demo session started 🚀','ok');go(t==='user'?'user-dashboard':'landlord-dashboard');}
+function logout(){S.user=null;S.role=null;saveS();syncNav();toast('Logged out successfully');go('landing');}
+
+/* ═══ LANDLORD SIGNUP STEPS ═══ */
+function resetLsSignup(){[1,2,3,4].forEach(i=>document.getElementById(`lss-${i}`).classList.toggle('hidden',i!==1));syncLsSteps(1);S.ghcF=S.ghcB=S.ghcSelfie=false;document.getElementById('ghc-card-prev').classList.add('hidden');}
+function syncLsSteps(a){[1,2,3,4].forEach(i=>{const el=document.getElementById(`lsi-${i}`);el.classList.remove('act','done');if(i<a)el.classList.add('done');if(i===a)el.classList.add('act');});}
+function lsGoto(n){[1,2,3,4].forEach(i=>document.getElementById(`lss-${i}`).classList.add('hidden'));document.getElementById(`lss-${n}`).classList.remove('hidden');syncLsSteps(n);}
+function lsStep(s){if(s===1){const fn=gv('ls-fn'),ln=gv('ls-ln'),em=gv('ls-em'),ph=gv('ls-ph'),pw=gv('ls-pw'),cp=gv('ls-cp');if(!fn||!ln||!em||!ph||!pw||!cp){toast('Fill in all fields','err');return;}if(pw!==cp){toast('Passwords do not match','err');return;}if(pw.length<8){toast('Min 8 characters for password','err');return;}S.pSU={name:`${fn} ${ln}`,email:em,phone:ph};lsGoto(2);}else if(s===2){const n=gv('ls-gcn');if(!n||!n.match(/^GHA-\d{9}-\d$/i)){toast('Enter a valid Ghana Card number (GHA-XXXXXXXXX-X)','err');return;}if(!S.ghcF){toast('Upload front of your Ghana Card','err');return;}if(!S.ghcB){toast('Upload back of your Ghana Card','err');return;}lsGoto(3);}else if(s===3){if(!S.ghcSelfie){toast('Upload your selfie photo','err');return;}lsGoto(4);}}
+function fmtGhc(inp){let v=inp.value.replace(/[^A-Z0-9]/gi,'').toUpperCase();if(v.startsWith('GHA'))v=v.slice(3);v=v.replace(/[^0-9]/g,'');let out='GHA';if(v.length>0)out+='-'+v.slice(0,9);if(v.length>9)out+='-'+v.slice(9,10);inp.value=out;const prev=document.getElementById('ghc-card-prev');if(out.length>4){prev.classList.remove('hidden');document.getElementById('ghc-prev-nm').textContent=S.pSU?.name||'';document.getElementById('ghc-prev-num').textContent=out;}else prev.classList.add('hidden');}
+function handleGhcImg(inp,side){if(!inp.files?.[0])return;const r=new FileReader();r.onload=e=>{const b=document.getElementById(`iub-${side==='front'?'f':'b'}`),c=document.getElementById(`iub-${side==='front'?'f':'b'}-c`);b.classList.add('ok');c.innerHTML=`<img src="${e.target.result}" style="max-height:64px;border-radius:5px;margin:0 auto"><div style="font-size:.71rem;color:var(--emerald);margin-top:3px">&#10003; Uploaded</div>`;if(side==='front')S.ghcF=true;else S.ghcB=true;};r.readAsDataURL(inp.files[0]);}
+function handleSelfie(inp){if(!inp.files?.[0])return;const r=new FileReader();r.onload=e=>{document.getElementById('sf-ct').innerHTML=`<img src="${e.target.result}" style="max-height:86px;border-radius:8px;margin:0 auto">`;document.getElementById('iub-sf').classList.add('ok');document.getElementById('sf-prog').classList.remove('hidden');let p=0;const bar=document.getElementById('pf-bar');const iv=setInterval(()=>{p+=5;bar.style.width=p+'%';if(p>=100){clearInterval(iv);S.ghcSelfie=true;document.getElementById('sf-cont').disabled=false;document.getElementById('face-ic').textContent='✅';toast('Face verified! ✅','ok');}},70);};r.readAsDataURL(inp.files[0]);}
+function finishLsSignup(){S.user={...S.pSU,type:'landlord',verified:true};S.role='landlord';saveS();syncNav();toast('Account created! Welcome to NestGH 🎉','ok');go('landlord-dashboard');}
+
+/* ═══ LISTINGS ═══ */
+function renderLandListings(){const el=document.getElementById('land-list');if(!el)return;el.innerHTML=S.listings.slice(0,6).map(l=>pCard(l)).join('');}
+function renderLandUnis(){const el=document.getElementById('land-unis');if(!el)return;const top=['ug','knust','ucc','ashesi','gimpa','atu','uds','lancaster','uew','kstu','umat','pentecost'].map(id=>UNIS.find(u=>u.id===id)).filter(Boolean).slice(0,12);el.innerHTML=top.map(u=>uCard(u)).join('');}
+
+function pCard(l,manage=false){const sv=S.saved.includes(l.id);const oc=manage?'':"viewListing('"+l.id+"')";return `<div class="pcard" onclick="${oc}">
+  <div class="pcard-img">${l.imgs?.[0]?.startsWith('data:')?`<img src="${l.imgs[0]}" alt="">`:l.imgs?.[0]||'🏠'}
+    <div style="position:absolute;top:10px;left:10px"><span class="badge ${l.avail?'bgreen':'bred'}">${l.avail?'✅ Available':'❌ Taken'}</span></div>
+    ${l.verified?'<span class="badge bgold" style="position:absolute;top:10px;right:10px">🔰</span>':''}
+  </div>
+  <div class="pcard-info">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:5px">
+      <div class="pcard-price">GHS ${l.price.toLocaleString()}<small>/mo</small></div>
+      ${!manage?`<button onclick="event.stopPropagation();toggleSave('${l.id}')" style="background:none;border:none;cursor:pointer;font-size:1rem;padding:0;line-height:1">${sv?'❤️':'🤍'}</button>`:''}
+    </div>
+    <div class="pcard-title">${l.title}</div>
+    <div class="pcard-loc">📍 ${l.loc}</div>
+    <div class="pcard-meta">
+      <div class="pcard-mi">🛏 ${l.beds!=='Studio'?l.beds+' Bed':'Studio'}</div>
+      <div class="pcard-mi">🚿 ${l.baths} Bath</div>
+      <div class="pcard-mi">⭐ ${l.rating}</div>
+    </div>
+    ${manage?`<div style="display:flex;gap:5px;margin-top:10px">
+      <button class="btn bo bsm" style="color:var(--navy)" onclick="event.stopPropagation();toast("Edit opens pre-filled form in production")">✏️</button>
+      <button class="btn br bsm" onclick="event.stopPropagation();promptDel('${l.id}')">🗑️</button>
+      <button onclick="event.stopPropagation();togAvail('${l.id}')" style="border:1px solid var(--border);border-radius:7px;padding:7px 12px;font-size:.77rem;background:#fff;cursor:pointer">${l.avail?'Hide':'Show'}</button>
+    </div>`:''}
+  </div>
+</div>`;}
+
+function viewListing(id){const l=S.listings.find(l=>l.id===id);if(!l)return;S.curListing=l;const advm={'1 Month':1,'2 Months':2,'3 Months':3,'6 Months':6,'1 Year':12};const ia=l.price*(advm[l.adv]||1);const sv=S.saved.includes(id);
+document.getElementById('listing-det').innerHTML=`
+  <div style="display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+    <div style="flex:1"><div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px"><span class="badge bgreen">✅ Available</span><span class="badge bgold">🔰 Verified</span><span class="badge bgray">${l.type}</span></div>
+      <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,3vw,1.9rem);color:var(--navy)">${l.title}</h1>
+      <p style="color:var(--muted);font-size:.86rem;margin-top:4px">📍 ${l.addr}</p></div>
+    <button onclick="toggleSave('${id}')" style="background:none;border:none;cursor:pointer;font-size:1.3rem;padding:0;flex-shrink:0">${sv?'❤️':'🤍'}</button>
+  </div>
+  <div style="background:linear-gradient(135deg,var(--navy3),var(--navy));height:250px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;font-size:6rem;margin-bottom:22px;cursor:pointer" onclick="document.getElementById('img-mo-ct').textContent='${l.imgs?.[0]||'🏠'}';openMo('img-mo')">${l.imgs?.[0]?.startsWith('data:')?`<img src="${l.imgs[0]}" style="width:100%;height:100%;object-fit:cover;border-radius:var(--r2)">`:l.imgs?.[0]||'🏠'}</div>
+  <div class="two-col">
+    <div>
+      <div class="card" style="margin-bottom:16px"><div class="cb">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--navy);font-weight:700">GHS ${l.price.toLocaleString()}<small style="font-size:.86rem;font-family:'DM Sans',sans-serif;color:var(--muted);font-weight:400">/month</small></div>
+        <div style="font-size:.8rem;color:var(--muted);margin-top:3px">${l.adv} advance · Initial ≈ GHS ${ia.toLocaleString()}</div>
+        <div style="display:flex;gap:16px;margin-top:13px">${l.beds!=='Studio'?`<div style="text-align:center"><div style="font-size:1.3rem">🛏</div><div style="font-size:.74rem;color:var(--muted)">${l.beds} Bed</div></div>`:''}<div style="text-align:center"><div style="font-size:1.3rem">🚿</div><div style="font-size:.74rem;color:var(--muted)">${l.baths} Bath</div></div><div style="text-align:center"><div style="font-size:1.3rem">⭐</div><div style="font-size:.74rem;color:var(--muted)">${l.rating} (${l.rev})</div></div></div>
+      </div></div>
+      <div class="card" style="margin-bottom:16px"><div class="cb"><h3 style="font-size:1rem;color:var(--navy);margin-bottom:9px">About This Property</h3><p style="color:var(--muted);font-size:.88rem;line-height:1.75">${l.desc}</p></div></div>
+      <div class="card" style="margin-bottom:16px"><div class="cb"><h3 style="font-size:1rem;color:var(--navy);margin-bottom:9px">Amenities</h3><div style="display:flex;flex-wrap:wrap;gap:6px">${l.amens.map(a=>`<span class="badge bgold">✓ ${a}</span>`).join('')}</div></div></div>
+      <div class="card"><div class="cb"><h3 style="font-size:1rem;color:var(--navy);margin-bottom:9px">About The Landlord</h3>
+        <div style="display:flex;align-items:center;gap:11px">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.3rem;flex-shrink:0">${l.landlord.charAt(0)}</div>
+          <div><div style="font-weight:600">${l.landlord}</div><span class="badge bgreen" style="margin-top:3px;font-size:.69rem">🔰 Ghana Card Verified</span></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:13px">
+          <button class="btn bo bsm" style="color:var(--navy)" onclick="toast('WhatsApp — coming in full version')">💬 WhatsApp</button>
+          <button onclick="toast('Call — coming in full version')" style="border:1px solid var(--border);border-radius:7px;padding:7px 12px;font-size:.8rem;background:#fff;cursor:pointer">📞 Call</button>
+        </div>
+      </div></div>
+    </div>
+    <div class="sticky-r">
+      <div class="card"><div class="cb">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--navy);margin-bottom:13px">Request to Book</h3>
+        <div style="font-size:.83rem;color:var(--muted);margin-bottom:13px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Monthly Rent</span><strong style="color:var(--navy)">GHS ${l.price.toLocaleString()}</strong></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Advance Required</span><strong style="color:var(--navy)">${l.adv}</strong></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>NestGH Fee</span><strong style="color:var(--emerald)">FREE</strong></div>
+          <div class="div_"></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--navy);font-weight:600;font-size:.9rem">Initial Payment</span><strong style="color:var(--navy);font-size:.94rem">GHS ${ia.toLocaleString()}</strong></div>
+        </div>
+        <button class="btn bp bbl blg" onclick="openRentalBk('${id}')">📅 Request to Book</button>
+        <p style="font-size:.7rem;color:var(--muted);text-align:center;margin-top:6px">You won't be charged yet</p>
+      </div></div>
+      <div class="card" style="margin-top:13px"><div class="cb">
+        <h4 style="font-size:.86rem;color:var(--navy);margin-bottom:8px">💬 Have Questions?</h4>
+        <button class="btn bo bbl bsm" style="color:var(--navy)" onclick="openFab()">Chat with AI Agent →</button>
+      </div></div>
+    </div>
+  </div>`;
+go('listing');}
+
+function renderBrowse(){const loc=gv('br-loc'),type=gv('br-type'),mp=parseInt(gv('br-price')||'0');let fl=S.listings.filter(l=>{if(loc&&l.loc!==loc)return false;if(type&&l.type!==type)return false;if(mp&&l.price>mp)return false;return true;});const grid=document.getElementById('br-grid'),empty=document.getElementById('br-empty'),count=document.getElementById('br-count');if(!fl.length){grid.innerHTML='';empty.classList.remove('hidden');count.textContent='';}else{grid.innerHTML=fl.map(l=>pCard(l)).join('');empty.classList.add('hidden');count.textContent=`${fl.length} listing${fl.length!==1?'s':''} found`;}}
+
+function toggleSave(id){if(!S.user){toast('Sign in to save listings','err');go('user-login');return;}const i=S.saved.indexOf(id);if(i===-1){S.saved.push(id);toast('Saved ❤️');}else{S.saved.splice(i,1);toast('Removed from saved');}saveS();if(S.page==='browse')renderBrowse();if(S.page==='listing'&&S.curListing)viewListing(S.curListing.id);}
+
+/* ═══ RENTAL BOOKING ═══ */
+function openRentalBk(id){if(!S.user){toast('Sign in to book','err');go('user-login');return;}const l=S.listings.find(l=>l.id===id);if(!l)return;S.curListing=l;document.getElementById('bk-prop').innerHTML=`<strong style="color:var(--navy)">${l.title}</strong><br><span style="font-size:.8rem;color:var(--muted)">📍 ${l.loc} · GHS ${l.price.toLocaleString()}/month</span>`;const today=new Date().toISOString().split('T')[0];document.getElementById('bk-ci').min=today;document.getElementById('bk-ci').value=today;document.getElementById('bk-ph').value=S.user.phone||'';updateBkSum();openMo('bk-mo');}
+function updateBkSum(){if(!S.curListing)return;const dur=document.getElementById('bk-dur').value;const m={'1 Month':1,'3 Months':3,'6 Months':6,'1 Year':12,'2 Years':24};const tot=S.curListing.price*(m[dur]||1);document.getElementById('bk-sum').innerHTML=`<strong>Summary:</strong> ${dur} at GHS ${S.curListing.price.toLocaleString()}/mo = <strong>GHS ${tot.toLocaleString()}</strong>`;}
+function confirmBk(){const ci=gv('bk-ci'),dur=document.getElementById('bk-dur').value,msg=gv('bk-msg'),ph=gv('bk-ph');if(!ci){toast('Select a move-in date','err');return;}const m={'1 Month':1,'3 Months':3,'6 Months':6,'1 Year':12,'2 Years':24};S.bookings.push({id:'bk_'+Date.now(),type:'rental',lid:S.curListing.id,title:S.curListing.title,tenant:S.user.name,phone:ph,checkin:ci,dur,msg,status:'pending',amount:S.curListing.price*(m[dur]||1),landlord:S.curListing.landlord,at:new Date().toISOString()});saveS();closeMo('bk-mo');toast('Booking request sent! 🎉 The landlord will contact you shortly.','ok');}
+
+/* ═══ UNIVERSITIES ═══ */
+function uCard(u){return `<div class="ucard" style="border-top-color:${u.color}" onclick="viewUni('${u.id}')"><div class="ucard-banner" style="background:${u.color}1A">${u.emoji}</div><div class="ucard-body"><div class="ucard-abbr" style="color:${u.color}">${u.abbr}</div><div class="ucard-name">${u.name}</div><div class="ucard-loc">📍 ${u.loc}</div><div class="ucard-foot"><span style="font-size:.72rem;color:var(--emerald);font-weight:600">🏠 ${u.nh} hostel${u.nh!==1?'s':''}</span><span class="badge bgray" style="font-size:.65rem">${u.type.charAt(0).toUpperCase()+u.type.slice(1)}</span></div></div></div>`;}
+
+function initUnisPage(){renderUnisGrid();}
+function setUniCat(cat,btn){S.uniCat=cat;document.querySelectorAll('.uf-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderUnisGrid();}
+function filterUnis(){renderUnisGrid();}
+function renderUnisGrid(){
+  const q=(document.getElementById('uni-q')?.value||'').toLowerCase();
+  let unis=UNIS;
+  if(S.uniCat!=='all')unis=unis.filter(u=>u.type===S.uniCat);
+  if(q)unis=unis.filter(u=>u.name.toLowerCase().includes(q)||u.abbr.toLowerCase().includes(q)||u.loc.toLowerCase().includes(q));
+  const wrap=document.getElementById('unis-wrap'),empty=document.getElementById('unis-empty');
+  if(!unis.length){wrap.innerHTML='';empty.classList.remove('hidden');return;}
+  empty.classList.add('hidden');
+  const types=S.uniCat==='all'?[{k:'public',lbl:'🏛 Public Universities'},{k:'technical',lbl:'⚙️ Technical Universities'},{k:'private',lbl:'🎓 Private Universities'}]:[{k:S.uniCat,lbl:S.uniCat==='public'?'🏛 Public Universities':S.uniCat==='technical'?'⚙️ Technical Universities':'🎓 Private Universities'}];
+  let html='';
+  types.forEach(({k,lbl})=>{const grp=unis.filter(u=>u.type===k);if(!grp.length)return;html+=`<div style="margin-bottom:36px"><h2 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--navy);margin-bottom:16px;padding-bottom:9px;border-bottom:2px solid var(--gold)">${lbl} <span style="font-size:.9rem;font-family:'DM Sans',sans-serif;color:var(--muted);font-weight:400">(${grp.length})</span></h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:15px">${grp.map(u=>uCard(u)).join('')}</div></div>`;});
+  wrap.innerHTML=html;
+}
+
+function viewUni(id){
+  const u=UNIS.find(x=>x.id===id);if(!u)return;S.curUni=u;
+  const dh=document.getElementById('udh-wrap');dh.style.background=`linear-gradient(135deg,${u.color}E6,${u.color}AA)`;
+  document.getElementById('udh-logo').textContent=u.emoji;document.getElementById('udh-name').textContent=u.name;
+  document.getElementById('udh-meta').textContent=`📍 ${u.loc} · ${u.students} students · Est. ${u.founded} · ${u.region} Region`;
+  document.getElementById('ud-info-body').innerHTML=`<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--navy);margin-bottom:11px">About ${u.abbr}</h3><p style="color:var(--muted);line-height:1.75;margin-bottom:14px">${u.desc}</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:11px">${[['Founded',u.founded],['Students',u.students],['Type',u.type.charAt(0).toUpperCase()+u.type.slice(1)],['Region',u.region],['NestGH Hostels',u.nh+' hostels']].map(([k,v])=>`<div style="background:var(--gold3);border-radius:8px;padding:11px"><div style="font-size:.69rem;color:var(--muted);margin-bottom:3px">${k}</div><div style="font-weight:600;color:var(--navy);font-size:.9rem">${v}</div></div>`).join('')}</div>${u.web?`<div style="margin-top:14px"><a href="${u.web}" target="_blank" class="btn bo bsm" style="color:${u.color};border-color:${u.color}">🌐 Official Website ↗</a></div>`:''}`;
+  document.getElementById('ud-map-addr').innerHTML=`<strong>Address:</strong> ${u.addr}`;
+  setUniTab('hostels',document.querySelector('.udh-tab'));go('uni-detail');
+}
+function setUniTab(tab,btn){['hostels','info','map'].forEach(t=>document.getElementById(`ud-${t}`).style.display=t===tab?'block':'none');document.querySelectorAll('.udh-tab').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');else document.querySelectorAll('.udh-tab')[0]?.classList.add('on');if(tab==='hostels')renderUniHostels();}
+function renderUniHostels(){if(!S.curUni)return;let hs=getHostels(S.curUni.id);const tf=document.getElementById('hf-type')?.value||'',gf=document.getElementById('hf-gender')?.value||'';if(tf)hs=hs.filter(h=>h.type===tf);if(gf)hs=hs.filter(h=>h.gender===gf);document.getElementById('ud-hcount').textContent=`${hs.length} Hostel${hs.length!==1?'s':''} Available`;const grid=document.getElementById('uni-hgrid'),empty=document.getElementById('uni-hempty');if(!hs.length){grid.innerHTML='';empty.classList.remove('hidden');return;}empty.classList.add('hidden');grid.innerHTML=hs.map(h=>`<div class="hcard" onclick="viewHostel('${h.id}','${S.curUni.id}')"><div class="hcard-img" style="background:${h.color||S.curUni.color}22">${h.emoji}</div><div class="hcard-info"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:5px"><div class="hcard-price">GHS ${h.price.toLocaleString()}<small>/year</small></div><span class="badge ${h.avail>0?'bgreen':'bred'}" style="font-size:.68rem">${h.avail>0?h.avail+' left':'Full'}</span></div><div class="hcard-name">${h.name}</div><div class="hcard-dist">🚶 ${h.dist} from campus</div><div style="display:flex;gap:5px;margin-top:7px;flex-wrap:wrap"><span class="badge bblue" style="font-size:.66rem">${h.type}</span><span class="badge bgray" style="font-size:.66rem">${h.gender}</span><span style="font-size:.74rem;color:var(--muted)">⭐ ${h.rating} (${h.rev})</span></div></div></div>`).join('');}
+function openGMaps(){if(S.curUni)window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.curUni.addr)}`);}
+
+/* ═══ HOSTEL DETAIL ═══ */
+function viewHostel(hid,uid){const hs=getHostels(uid),h=hs.find(x=>x.id===hid),u=UNIS.find(x=>x.id===uid);if(!h||!u)return;S.curHostel=h;S.curUni=u;
+const AY='2025/2026 Academic Year';
+document.getElementById('hostel-det').innerHTML=`
+  <div style="margin-bottom:11px"><button class="btn bg_ bsm" onclick="viewUni('${uid}')">← ${u.abbr} Hostels</button></div>
+  <div style="display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:13px">
+    <div style="flex:1"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="badge ${h.avail>0?'bgreen':'bred'}">${h.avail>0?'✅ '+h.avail+' rooms available':'❌ Fully Booked'}</span><span class="badge bblue">${h.type}</span><span class="badge bgray">${h.gender}</span><span class="badge bgold">🎓 ${u.abbr}</span></div>
+      <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,3vw,1.85rem);color:var(--navy)">${h.name}</h1>
+      <p style="color:var(--muted);font-size:.86rem;margin-top:4px">📍 ${u.loc} · 🚶 ${h.dist} from ${u.abbr} campus</p>
+    </div>
+  </div>
+  <div style="background:linear-gradient(135deg,${h.color||u.color}33,${h.color||u.color}0A);border-radius:var(--r2);height:250px;display:flex;align-items:center;justify-content:center;font-size:6rem;margin-bottom:22px;border:2px solid ${h.color||u.color}22">${h.emoji}</div>
+  <div class="two-col">
+    <div>
+      <div class="card" style="margin-bottom:16px"><div class="cb">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.95rem;color:var(--navy);font-weight:700">GHS ${h.price.toLocaleString()}<small style="font-size:.86rem;font-family:'DM Sans',sans-serif;color:var(--muted);font-weight:400"> / ${AY}</small></div>
+        <div style="font-size:.79rem;color:var(--muted);margin-top:3px">One full academic year · No hidden charges</div>
+        <div style="display:flex;gap:16px;margin-top:13px"><div style="text-align:center"><div>⭐</div><div style="font-size:.73rem;color:var(--muted)">${h.rating}</div></div><div style="text-align:center"><div>💬</div><div style="font-size:.73rem;color:var(--muted)">${h.rev} reviews</div></div><div style="text-align:center"><div>🏠</div><div style="font-size:.73rem;color:var(--muted)">${h.avail} rooms</div></div></div>
+      </div></div>
+      <div class="card" style="margin-bottom:16px"><div class="cb"><h3 style="font-size:1rem;color:var(--navy);margin-bottom:9px">About This Hostel</h3><p style="color:var(--muted);font-size:.88rem;line-height:1.75">${h.desc}</p></div></div>
+      <div class="card" style="margin-bottom:16px"><div class="cb"><h3 style="font-size:1rem;color:var(--navy);margin-bottom:9px">Amenities Included</h3><div style="display:flex;flex-wrap:wrap;gap:6px">${h.amens.map(a=>`<span class="badge bgold">✓ ${a}</span>`).join('')}</div></div></div>
+      <div class="card"><div class="cb"><h3 style="font-size:1rem;color:var(--navy);margin-bottom:11px">📋 Hostel Policies</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.84rem;color:var(--muted)">
+          <li>✅ Academic year: August 2025 – July 2026</li>
+          <li>✅ Check-in from 8:00 AM on your start date</li>
+          <li>✅ Full payment required to confirm booking</li>
+          <li>✅ Bring valid student ID + booking reference on arrival</li>
+          <li>✅ Confirmation sent by email &amp; SMS</li>
+          <li>⚠️ 50% refund within 14 days of check-in only</li>
+          <li>⚠️ No subletting. No pets.</li>
+        </ul>
+      </div></div>
+    </div>
+    <div class="sticky-r">
+      <div class="card"><div class="cb">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--navy);margin-bottom:13px">Book for ${AY}</h3>
+        <div style="font-size:.83rem;color:var(--muted);margin-bottom:13px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Hostel Fee</span><strong style="color:var(--navy)">GHS ${h.price.toLocaleString()}</strong></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Academic Year</span><strong style="color:var(--navy)">${AY}</strong></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>NestGH Booking Fee</span><strong style="color:var(--emerald)">FREE</strong></div>
+          <div class="div_"></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--navy);font-weight:600;font-size:.94rem">Total</span><strong style="color:var(--navy);font-size:.98rem">GHS ${h.price.toLocaleString()}</strong></div>
+        </div>
+        ${h.avail>0?`<button class="btn bp bbl blg" onclick="openHostelBk('${h.id}','${uid}')">💳 Pay &amp; Book Now</button><p style="font-size:.7rem;color:var(--muted);text-align:center;margin-top:6px">🔒 Secured by Paystack</p>`:`<button class="btn bbl blg" style="background:#f3f4f6;color:var(--muted);cursor:not-allowed" disabled>❌ Fully Booked</button>`}
+        <button class="btn bo bbl bsm" style="margin-top:9px;color:var(--navy)" onclick="openFab()">💬 Ask AI Agent</button>
+      </div></div>
+      <div class="card" style="margin-top:13px"><div class="cb" style="font-size:.81rem;color:var(--muted)">
+        <div style="font-weight:600;color:var(--navy);margin-bottom:6px">🎓 About ${u.abbr}</div>
+        <div>📍 ${u.loc}</div><div>👥 ${u.students} students</div><div>🏛 Est. ${u.founded}</div>
+        <button onclick="viewUni('${uid}')" style="color:var(--gold);font-size:.77rem;background:none;border:none;cursor:pointer;margin-top:5px;padding:0">View university page →</button>
+      </div></div>
+    </div>
+  </div>`;
+go('hostel-detail');}
+
+/* ═══ HOSTEL BOOKING + PAYSTACK ═══ */
+function openHostelBk(hid,uid){if(!S.user){toast('Sign in to book','err');go('user-login');return;}const hs=getHostels(uid),h=hs.find(x=>x.id===hid),u=UNIS.find(x=>x.id===uid);if(!h||!u)return;S.curHostel=h;S.curUni=u;document.getElementById('hbk-title').textContent=`🎓 Book ${h.name}`;renderHBkForm(h,u);openMo('hbk-mo');}
+function renderHBkForm(h,u){
+  document.getElementById('hbk-body').innerHTML=`
+    <div style="background:linear-gradient(135deg,${u.color}15,${u.color}06);border:1px solid ${u.color}28;border-radius:10px;padding:13px;margin-bottom:16px;display:flex;gap:11px;align-items:center"><div style="font-size:2.1rem;flex-shrink:0">${h.emoji}</div><div><div style="font-weight:600;color:var(--navy)">${h.name}</div><div style="font-size:.78rem;color:var(--muted)">${u.name} · ${h.type} · ${h.gender}</div><div style="font-size:.83rem;color:var(--gold);font-weight:600;margin-top:2px">GHS ${h.price.toLocaleString()} / 2025/2026 Academic Year</div></div></div>
+    <div class="frow"><div class="fg_"><label class="fl">Student Full Name *</label><input class="fi" id="hb-name" value="${S.user?.name||''}" placeholder="Full legal name"></div><div class="fg_"><label class="fl">Student ID *</label><input class="fi" id="hb-sid" placeholder="e.g. 10930002"></div></div>
+    <div class="frow"><div class="fg_"><label class="fl">Phone Number *</label><input class="fi" id="hb-ph" value="${S.user?.phone||''}" placeholder="+233 24 000 0000"></div><div class="fg_"><label class="fl">Email Address *</label><input class="fi" id="hb-em" value="${S.user?.email||''}" type="email"></div></div>
+    <div class="fg_"><label class="fl">Programme &amp; Year of Study</label><input class="fi" id="hb-prog" placeholder="e.g. BSc Computer Science — Year 2"></div>
+    <div class="fg_"><label class="fl">Emergency Contact</label><input class="fi" id="hb-emg" placeholder="Name — Phone (e.g. Dad — 0244 000 000)"></div>
+    <div style="display:flex;gap:8px;margin-top:4px"><button class="btn bo" onclick="closeMo('hbk-mo')">Cancel</button><button class="btn bp" style="flex:1" onclick="hBkStep2()">Continue to Payment →</button></div>`;}
+function hBkStep2(){const nm=gv('hb-name'),sid=gv('hb-sid'),ph=gv('hb-ph'),em=gv('hb-em');if(!nm||!sid||!ph||!em){toast('Fill in all required fields','err');return;}S.pBkData={name:nm,sid,phone:ph,email:em,prog:gv('hb-prog'),emg:gv('hb-emg')};renderHBkPayment();}
+function renderHBkPayment(){const h=S.curHostel,u=S.curUni,d=S.pBkData;document.getElementById('hbk-body').innerHTML=`
+  <div class="pay-sum"><h3>📋 Booking Summary</h3>
+    <div class="pay-row"><span class="lbl">Hostel</span><span class="val">${h.name}</span></div>
+    <div class="pay-row"><span class="lbl">University</span><span class="val">${u.abbr} — ${u.name.slice(0,30)}...</span></div>
+    <div class="pay-row"><span class="lbl">Room Type</span><span class="val">${h.type}</span></div>
+    <div class="pay-row"><span class="lbl">Academic Year</span><span class="val">2025/2026</span></div>
+    <div class="pay-row"><span class="lbl">Student Name</span><span class="val">${d.name}</span></div>
+    <div class="pay-row"><span class="lbl">Student ID</span><span class="val">${d.sid}</span></div>
+    <div class="pay-row tot"><span class="lbl">Total Amount</span><span class="val" style="color:var(--gold2);font-size:1.1rem">GHS ${h.price.toLocaleString()}</span></div>
+  </div>
+  <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:11px;font-size:.8rem;color:#166534;margin-bottom:14px">🔒 Your payment is 100% secured by <strong>Paystack</strong>. Card details are never stored on NestGH servers.</div>
+  <button class="paystack-btn" onclick="payWithPaystack()">💳 Pay GHS ${h.price.toLocaleString()} Now <span class="ps-tag">PAYSTACK</span></button>
+  <button class="btn bg_ bbl" style="margin-top:9px;color:var(--muted)" onclick="openHostelBk('${h.id}','${u.id}')">← Edit Details</button>`;}
+
+function payWithPaystack(){const h=S.curHostel,u=S.curUni,d=S.pBkData;const KEY='pk_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'; // Replace with your live Paystack public key
+const ref='NESTGH_'+Date.now()+'_'+Math.random().toString(36).slice(2,8).toUpperCase();
+try{const handler=PaystackPop.setup({key:KEY,email:d.email||S.user?.email||'student@nestgh.gh',amount:h.price*100,currency:'GHS',ref,metadata:{custom_fields:[{display_name:'Student Name',variable_name:'student_name',value:d.name},{display_name:'Student ID',variable_name:'student_id',value:d.sid},{display_name:'University',variable_name:'university',value:u.name},{display_name:'Hostel',variable_name:'hostel',value:h.name}]},onClose:()=>toast('Payment cancelled. Booking not confirmed yet.','warn'),callback:(res)=>confirmHostelPayment(ref,res.reference||ref)});handler.openIframe();}catch(e){toast('Demo mode: Simulating Paystack payment...','warn');setTimeout(()=>confirmHostelPayment(ref,ref),1800);}}
+
+function confirmHostelPayment(ref,psRef){const h=S.curHostel,u=S.curUni,d=S.pBkData;const bk={id:'hbk_'+Date.now(),type:'hostel',hid:h.id,uid:u.id,hostelName:h.name,uniName:u.name,uniAbbr:u.abbr,roomType:h.type,gender:h.gender,tenant:d.name||S.user?.name,sid:d.sid,phone:d.phone,email:d.email,prog:d.prog,amount:h.price,ref:psRef||ref,academicYear:'2025/2026',status:'paid',bookedAt:new Date().toISOString()};S.hostelBks.push(bk);saveS();
+document.getElementById('hbk-title').textContent='✅ Booking Confirmed!';
+document.getElementById('hbk-body').innerHTML=`<div class="pay-success">
+  <div class="pay-check">✅</div>
+  <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.65rem;color:var(--navy);margin-bottom:7px">Booking Confirmed! 🎉</h2>
+  <p style="color:var(--muted);margin-bottom:15px">Your room is secured at <strong>${h.name}</strong> for the 2025/2026 academic year.</p>
+  <div style="background:var(--gold3);border-radius:10px;padding:15px;text-align:left;margin-bottom:16px;font-size:.82rem">
+    <strong style="color:var(--navy);display:block;margin-bottom:9px">📋 Booking Confirmation</strong>
+    <div style="display:flex;flex-direction:column;gap:6px;color:var(--muted)">
+      <div>🏠 <strong style="color:var(--navy)">Hostel:</strong> ${h.name}</div>
+      <div>🎓 <strong style="color:var(--navy)">University:</strong> ${u.name}</div>
+      <div>📅 <strong style="color:var(--navy)">Academic Year:</strong> 2025/2026</div>
+      <div>🛏 <strong style="color:var(--navy)">Room Type:</strong> ${h.type}</div>
+      <div>💳 <strong style="color:var(--navy)">Amount Paid:</strong> GHS ${h.price.toLocaleString()}</div>
+      <div>🧾 <strong style="color:var(--navy)">Reference:</strong> ${psRef||ref}</div>
+    </div>
+  </div>
+  <div style="background:#D1FAE5;border-radius:9px;padding:12px;font-size:.8rem;color:var(--emerald);text-align:left;margin-bottom:16px">
+    📧 Confirmation email sent to ${d.email}<br>
+    📲 SMS confirmation sent to ${d.phone}<br>
+    🔑 Bring <strong>student ID + booking reference</strong> on arrival<br>
+    📞 Hostel manager will contact you 48 hours before check-in
+  </div>
+  <div style="display:flex;gap:8px;flex-direction:column">
+    <button class="btn bp bbl" onclick="closeMo('hbk-mo');go('user-dashboard');uTab('bookings')">📅 View My Bookings</button>
+    <button class="btn bo bbl" style="color:var(--navy)" onclick="closeMo('hbk-mo');go('universities')">🎓 Browse More Hostels</button>
+  </div>
+</div>`;
+toast('🎉 Hostel booked & payment confirmed!','ok');}
+
+/* ═══ USER DASHBOARD ═══ */
+function initUDash(){if(!S.user){go('user-login');return;}const nm=S.user.name.split(' ')[0];document.getElementById('u-wname').textContent=nm;document.getElementById('u-sb-nm').textContent=S.user.name;document.getElementById('u-av-ic').textContent=S.user.name.charAt(0).toUpperCase();document.getElementById('u-pf-nm').textContent=S.user.name;document.getElementById('u-pf-em').textContent=S.user.email||'';document.getElementById('pf-name').value=S.user.name||'';document.getElementById('pf-email').value=S.user.email||'';document.getElementById('pf-phone').value=S.user.phone||'';const myRBk=S.bookings.filter(b=>b.tenant===S.user.name),myHBk=S.hostelBks.filter(b=>b.tenant===S.user.name);const allBk=[...myRBk,...myHBk];document.getElementById('us-active').textContent=allBk.filter(b=>['confirmed','paid'].includes(b.status)).length;document.getElementById('us-pend').textContent=allBk.filter(b=>b.status==='pending').length;document.getElementById('us-saved').textContent=S.saved.length;const spent=myHBk.filter(b=>b.status==='paid').reduce((s,b)=>s+b.amount,0);document.getElementById('us-spent').textContent='GHS '+(spent||0).toLocaleString();document.getElementById('u-rec').innerHTML=S.listings.slice(0,3).map(l=>pCard(l)).join('');uTab('home');}
+
+function uTab(t){document.querySelectorAll('[id^="ut-"]').forEach(el=>el.classList.remove('on'));document.getElementById(`ut-${t}`)?.classList.add('on');document.querySelectorAll('#u-sb .sb-lnk').forEach(el=>el.classList.remove('on'));if(t==='bookings')renderUBk();if(t==='saved')renderUSaved();if(t==='chat')scrollChat();}
+function filterUBk(f,btn){S.uBkFl=f;document.querySelectorAll('#ut-bookings .tb').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');renderUBk();}
+function renderUBk(){const all=[...S.bookings.filter(b=>S.user&&b.tenant===S.user.name),...S.hostelBks.filter(b=>S.user&&b.tenant===S.user.name)];let fl=S.uBkFl==='all'?all:all.filter(b=>b.status===S.uBkFl);const ct=document.getElementById('u-bklist');if(!fl.length){ct.innerHTML=`<div class="empty"><div class="ei">📅</div><h3>No ${S.uBkFl==='all'?'':S.uBkFl} bookings yet</h3><p>Browse listings or student hostels to make a booking</p><button class="btn bp" style="margin-top:11px" onclick="go('browse')">Browse Now</button></div>`;return;}ct.innerHTML=fl.map(b=>`<div class="bk-card"><div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:7px"><div><div style="display:flex;gap:5px;margin-bottom:4px">${b.type==='hostel'?'<span class="badge bblue" style="font-size:.66rem">🎓 Hostel</span>':'<span class="badge bgold" style="font-size:.66rem">🏠 Rental</span>'}</div><div style="font-weight:600;color:var(--navy)">${b.type==='hostel'?b.hostelName:b.title}</div><div style="font-size:.79rem;color:var(--muted);margin-top:2px">${b.type==='hostel'?`🎓 ${b.uniName} · ${b.academicYear}`:`📅 ${b.checkin} · ${b.dur}`}</div>${b.ref?`<div style="font-size:.71rem;color:var(--muted)">Ref: ${b.ref}</div>`:''}</div><div style="text-align:right"><span class="badge ${b.status==='paid'?'bblue':b.status==='confirmed'?'bgreen':b.status==='pending'?'bgold':'bred'}">${b.status.charAt(0).toUpperCase()+b.status.slice(1)}</span><div style="font-size:.86rem;font-weight:600;color:var(--navy);margin-top:3px">GHS ${b.amount?.toLocaleString()}</div></div></div><div class="bk-bar ${b.status}"></div></div>`).join('');}
+function renderUSaved(){const saved=S.listings.filter(l=>S.saved.includes(l.id));const grid=document.getElementById('u-savedgrid'),empty=document.getElementById('u-save-empty');if(!saved.length){grid.innerHTML='';empty.classList.remove('hidden');}else{grid.innerHTML=saved.map(l=>pCard(l)).join('');empty.classList.add('hidden');}}
+function saveProfile(){if(S.user){S.user.name=gv('pf-name')||S.user.name;S.user.phone=gv('pf-phone')||S.user.phone;saveS();toast('Profile saved ✅','ok');document.getElementById('u-pf-nm').textContent=S.user.name;document.getElementById('u-sb-nm').textContent=S.user.name;}}
+
+/* ═══ LANDLORD DASHBOARD ═══ */
+function initLLDash(){if(!S.user){go('landlord-login');return;}document.getElementById('ll-sb-nm').textContent=S.user.name;document.getElementById('llp-name').value=S.user.name||'';document.getElementById('llp-email').value=S.user.email||'';document.getElementById('llp-phone').value=S.user.phone||'';document.getElementById('llp-biz').value=S.user.biz||'';updateLLStats();llTab('home');}
+function updateLLStats(){const earn=S.listings.reduce((s,l)=>s+l.price,0)||15700;document.getElementById('ll-st-l').textContent=S.listings.length;document.getElementById('ll-st-b').textContent=S.bookings.length;document.getElementById('ll-st-p').textContent=S.bookings.filter(b=>b.status==='pending').length;document.getElementById('ll-st-e').textContent='GHS '+earn.toLocaleString();document.getElementById('e-mo').textContent='GHS '+earn.toLocaleString();const rb=document.getElementById('ll-rec-bk');if(rb)rb.innerHTML=!S.bookings.length?'<div style="color:var(--muted);font-size:.83rem">No bookings yet. Add listings to get started.</div>':S.bookings.slice(0,5).map(b=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)"><div><div style="font-size:.84rem;font-weight:500;color:var(--navy)">${b.tenant}</div><div style="font-size:.72rem;color:var(--muted)">${(b.title||'').slice(0,26)}...</div></div><span class="badge ${b.status==='confirmed'?'bgreen':b.status==='pending'?'bgold':'bred'}" style="font-size:.66rem">${b.status}</span></div>`).join('');const lp=document.getElementById('ll-perf');if(lp)lp.innerHTML=S.listings.slice(0,5).map(l=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)"><div><div style="font-size:.83rem;font-weight:500;color:var(--navy)">${l.title.slice(0,26)}...</div><div style="font-size:.71rem;color:var(--muted)">${l.type} · ${l.loc}</div></div><span class="badge ${l.avail?'bgreen':'bred'}" style="font-size:.65rem">${l.avail?'Live':'Hidden'}</span></div>`).join('');renderEarnHist();renderLLMsgs();}
+function llTab(t){document.querySelectorAll('[id^="llt-"]').forEach(el=>el.classList.remove('on'));document.getElementById(`llt-${t}`)?.classList.add('on');document.querySelectorAll('#ll-sb .sb-lnk').forEach(el=>el.classList.remove('on'));if(t==='listings')renderLLListings();if(t==='add')initAddListing();if(t==='bookings')renderLLBk();}
+function renderLLListings(){const grid=document.getElementById('ll-lgrid'),empty=document.getElementById('ll-lempty');if(!S.listings.length){grid.innerHTML='';empty.classList.remove('hidden');}else{grid.innerHTML=S.listings.map(l=>pCard(l,true)).join('');empty.classList.add('hidden');}}
+function llBkFilter(f,btn){S.llBkFl=f;document.querySelectorAll('#llt-bookings .tb').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');renderLLBk();}
+function renderLLBk(){let bks=S.bookings;if(S.llBkFl!=='all')bks=bks.filter(b=>b.status===S.llBkFl);const ct=document.getElementById('ll-bklist');if(!bks.length){ct.innerHTML=`<div class="empty"><div class="ei">📅</div><h3>No ${S.llBkFl==='all'?'':S.llBkFl} bookings</h3></div>`;return;}ct.innerHTML=bks.map(b=>`<div class="bk-card"><div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:9px"><div><div style="font-weight:600;color:var(--navy)">${b.title||'Listing'}</div><div style="font-size:.81rem;color:var(--muted);margin-top:2px">Tenant: <strong>${b.tenant}</strong> · 📞 ${b.phone||'—'}</div><div style="font-size:.79rem;color:var(--muted)">📅 ${b.checkin} · ${b.dur}</div>${b.msg?`<div style="font-size:.78rem;color:var(--muted);font-style:italic">"${b.msg}"</div>`:''}</div><div style="text-align:right"><span class="badge ${b.status==='confirmed'?'bgreen':b.status==='pending'?'bgold':'bred'}">${b.status}</span><div style="font-size:.86rem;font-weight:600;color:var(--navy);margin-top:3px">GHS ${b.amount?.toLocaleString()}</div></div></div>${b.status==='pending'?`<div style="display:flex;gap:7px;margin-top:11px;padding-top:9px;border-top:1px solid var(--border)"><button class="btn be bsm" onclick="updBkSt('${b.id}','confirmed')">✅ Confirm</button><button class="btn br bsm" onclick="updBkSt('${b.id}','cancelled')">❌ Decline</button><button onclick="toast('Call feature — coming soon')" style="border:1px solid var(--border);border-radius:7px;padding:6px 11px;font-size:.77rem;background:#fff;cursor:pointer">📞 Call</button></div>`:''}<div class="bk-bar ${b.status}"></div></div>`).join('');}
+function updBkSt(id,st){const b=S.bookings.find(b=>b.id===id);if(b){b.status=st;saveS();toast(st==='confirmed'?'Booking confirmed ✅':'Booking declined','ok');renderLLBk();updateLLStats();}}
+function renderEarnHist(){const el=document.getElementById('e-hist');if(!el)return;const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],amounts=[8500,9200,11000,8800,13400,15700,14200,17800,16500,19200,18700,15700],maxA=Math.max(...amounts);el.innerHTML=months.map((m,i)=>`<div style="display:flex;align-items:center;gap:11px;padding:8px 0;border-bottom:1px solid var(--border)"><div style="width:42px;font-size:.77rem;color:var(--muted)">${m}</div><div style="flex:1;background:var(--border);border-radius:3px;height:8px;overflow:hidden"><div style="height:100%;background:${amounts[i]===maxA?'var(--gold)':'var(--navy3)'};width:${(amounts[i]/maxA*100).toFixed(0)}%;border-radius:3px;transition:width .7s"></div></div><div style="font-size:.83rem;font-weight:600;color:var(--navy);min-width:78px;text-align:right">GHS ${amounts[i].toLocaleString()}</div></div>`).join('');}
+function renderLLMsgs(){const ct=document.getElementById('ll-msgs-ct');if(!ct)return;const msgs=[{from:'Kwame Asante',msg:'Is the 2-bed apartment still available for March?',time:'2h ago'},{from:'Adjoa Frimpong',msg:'Thank you for confirming! When can I come view?',time:'Yesterday'},{from:'Kofi Boateng',msg:'I sent the advance payment. Please confirm receipt.',time:'2 days ago'},{from:'Abena Darko',msg:'Do you allow pets in the apartment?',time:'3 days ago'}];ct.innerHTML=msgs.map(m=>`<div style="display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer" onclick="toast('Full messaging — available in production version')"><div style="width:38px;height:38px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.88rem;flex-shrink:0">${m.from.charAt(0)}</div><div style="flex:1;min-width:0"><div style="font-weight:500;font-size:.86rem">${m.from}</div><div style="font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m.msg}</div></div><div style="font-size:.7rem;color:var(--muted);flex-shrink:0">${m.time}</div></div>`).join('');}
+function saveLlProfile(){if(S.user){S.user.name=gv('llp-name')||S.user.name;S.user.phone=gv('llp-phone')||S.user.phone;S.user.biz=gv('llp-biz');saveS();toast('Profile saved ✅','ok');}}
+
+/* ═══ ADD LISTING ═══ */
+function initAddListing(){initAmens();S.newImgs=[];const p=document.getElementById('li-prev');if(p)p.innerHTML='';}
+function initAmens(){const g=document.getElementById('am-grid');if(!g)return;g.innerHTML=AMENS_LIST.map(a=>`<div class="am-chip ${S.selAmens.includes(a)?'on':''}" onclick="togAmen(this,'${a}')">${a}</div>`).join('');}
+function togAmen(el,nm){el.classList.toggle('on');const i=S.selAmens.indexOf(nm);if(i===-1)S.selAmens.push(nm);else S.selAmens.splice(i,1);}
+function handleImgs(inp){Array.from(inp.files).slice(0,10-S.newImgs.length).forEach(f=>{const r=new FileReader();r.onload=e=>{S.newImgs.push(e.target.result);renderPrev();};r.readAsDataURL(f);});}
+function handleDrop(e){e.preventDefault();document.getElementById('upzone').classList.remove('drag');if(e.dataTransfer?.files)Array.from(e.dataTransfer.files).forEach(f=>{const r=new FileReader();r.onload=ex=>{S.newImgs.push(ex.target.result);renderPrev();};r.readAsDataURL(f);});}
+function renderPrev(){document.getElementById('li-prev').innerHTML=S.newImgs.map((s,i)=>`<div class="prev-item"><img src="${s}" alt=""><button class="prev-rm" onclick="remImg(${i})">✕</button></div>`).join('');}
+function remImg(i){S.newImgs.splice(i,1);renderPrev();}
+function submitListing(){const t=gv('ad-title'),type=document.getElementById('ad-type').value,loc=document.getElementById('ad-loc').value,addr=gv('ad-addr'),desc=gv('ad-desc'),price=parseInt(gv('ad-price')),adv=document.getElementById('ad-adv').value,beds=document.getElementById('ad-beds').value,baths=document.getElementById('ad-baths').value;if(!t||!addr||!desc||!price){toast('Fill in all required fields','err');return;}const EM={Room:'🛏',Apartment:'🏢',Studio:'🏙',Townhouse:'🏘','Chamber & Hall':'🏠','Self-contained':'🏡'};S.listings.unshift({id:'l'+Date.now(),title:t,type,loc,addr,desc,price,adv,beds,baths,amens:[...S.selAmens],imgs:S.newImgs.length?S.newImgs:[EM[type]||'🏠'],landlord:S.user?.name||'Landlord',verified:true,avail:true,rating:4.5,rev:0});S.selAmens=[];S.newImgs=[];saveS();toast('Listing published! 🚀','ok');updateLLStats();llTab('listings');}
+function promptDel(id){const l=S.listings.find(l=>l.id===id);if(!l)return;S.delTgt=id;document.getElementById('del-nm').textContent=`"${l.title}"`;openMo('del-mo');}
+function confirmDel(){S.listings=S.listings.filter(l=>l.id!==S.delTgt);saveS();closeMo('del-mo');toast('Listing deleted','ok');renderLLListings();updateLLStats();}
+function togAvail(id){const l=S.listings.find(l=>l.id===id);if(l){l.avail=!l.avail;saveS();renderLLListings();toast(l.avail?'Listing is now visible':'Listing is now hidden');}}
+
+/* ═══ SIDEBARS ═══ */
+let uSBo=false,llSBo=false;
+function toggleSB(t){if(t==='user'){uSBo=!uSBo;document.getElementById('u-sb').classList.toggle('open',uSBo);document.getElementById('u-sb').classList.toggle('slide',!uSBo);document.getElementById('u-tog').classList.toggle('shifted',uSBo);document.getElementById('u-main').classList.toggle('full',!uSBo);}else{llSBo=!llSBo;document.getElementById('ll-sb').classList.toggle('open',llSBo);document.getElementById('ll-sb').classList.toggle('slide',!llSBo);document.getElementById('ll-tog').classList.toggle('shifted',llSBo);document.getElementById('ll-main').classList.toggle('full',!llSBo);}}
+
+/* ═══ AI CHAT ═══ */
+let chatConv=[];
+const CHAT_SYS=`You are NestGH Assistant, a helpful AI for Ghana's #1 accommodation platform. You help users find rooms, apartments, and student hostels near Ghanaian universities.
+
+RENTAL LISTINGS: East Legon 2-Bed Apt GHS 3,200/mo | Lapaz Self-Contained GHS 850/mo | Osu Studio GHS 2,100/mo | Adenta 3-Bed House GHS 4,500/mo | Kasoa Chamber&Hall GHS 600/mo | Airport Residential 4-Bed Exec GHS 8,500/mo | Tema 2-Bed Apt GHS 2,800/mo | Madina Single Room GHS 450/mo.
+
+UNIVERSITIES: All 73 Ghanaian universities covered including UG (Legon, Accra), KNUST (Kumasi), UCC (Cape Coast), UDS (Tamale), UEW (Winneba), UMaT (Tarkwa), UHAS (Ho), Ashesi (Berekuso), GIMPA (Accra), Lancaster Ghana (Airport City), ATU (Accra), and all technical and private universities.
+
+STUDENT HOSTELS: Available for every university. Single rooms GHS 1,500–3,500/yr. Executive rooms GHS 4,500–8,500/yr. Payment via Paystack — full 2025/2026 academic year.
+
+BOOKING: Rentals = send request, landlord confirms contact. Hostels = pay online via Paystack, instant email & SMS confirmation.
+
+Be helpful, concise (max 4 sentences), friendly, and use Ghanaian context. Suggest specific options when asked. Respond in English.`;
+
+function scrollChat(){const el=document.getElementById('chat-msgs');if(el)setTimeout(()=>el.scrollTop=el.scrollHeight,60);}
+function clearChat(){chatConv=[];document.getElementById('chat-msgs').innerHTML=`<div class="mr bot"><div class="chat-av" style="width:28px;height:28px;font-size:.82rem;flex-shrink:0">🤖</div><div><div class="mb3">Chat cleared! How can I help you find accommodation in Ghana? 🏠</div><div class="mtime">Now</div></div></div>`;saveS();}
+function quickChat(msg){document.getElementById('chat-inp').value=msg;sendChat();}
+
+async function sendChat(){const inp=document.getElementById('chat-inp');const msg=inp.value.trim();if(!msg)return;inp.value='';appendMsg('usr',msg);chatConv.push({role:'user',content:msg});const tid='ty_'+Date.now();document.getElementById('chat-msgs').insertAdjacentHTML('beforeend',`<div id="${tid}" class="mr bot"><div class="chat-av" style="width:28px;height:28px;font-size:.8rem;flex-shrink:0">🤖</div><div class="typing-i"><div class="td"></div><div class="td"></div><div class="td"></div></div></div>`);scrollChat();
+try{const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,system:CHAT_SYS,messages:chatConv})});const data=await res.json();const reply=data.content?.[0]?.text||"I am having trouble connecting right now. Please try again!";chatConv.push({role:'assistant',content:reply});document.getElementById(tid)?.remove();appendMsg('bot',reply);if(chatConv.length%4===0)saveS();}catch(e){document.getElementById(tid)?.remove();appendMsg("bot","Sorry, I am having connection issues right now. Browse listings or student hostels using the navigation above!");}}
+
+function appendMsg(role,text){const now=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});document.getElementById('chat-msgs').insertAdjacentHTML('beforeend',`<div class="mr ${role}">${role==='bot'?'<div class="chat-av" style="width:28px;height:28px;font-size:.8rem;flex-shrink:0">🤖</div>':''}<div><div class="mb3">${esc(text).replace(/\n/g,'<br>')}</div><div class="mtime">${now}</div></div></div>`);scrollChat();}
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function openFab(){if(S.user&&S.role==='user'){go('user-dashboard');setTimeout(()=>uTab('chat'),60);}else if(!S.user){go('user-login');toast('Sign in to use the AI Chat Agent');}}
+
+/* ═══ MODALS ═══ */
+function openMo(id){document.getElementById(id).classList.add('on');}
+function closeMo(id){document.getElementById(id).classList.remove('on');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.mo.on').forEach(m=>m.classList.remove('on'));});
+
+/* ═══ TOAST ═══ */
+function toast(msg,type=''){const c=document.getElementById('toasts');const el=document.createElement('div');el.className=`toast ${type}`;const ic={ok:'✅',err:'❌',warn:'⚠️'};el.innerHTML=`${ic[type]||'ℹ️'} ${msg}`;c.appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transform='translateX(40px)';el.style.transition='.3s ease';setTimeout(()=>el.remove(),320);},3600);}
+</script>
+</body>
+</html>
